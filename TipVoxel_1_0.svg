@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="1024" height="1024">
+  <title>TipVoxel 1.0</title>
+  <desc>Single turquoise voxel beneath a tapered SPM probe. Transparent background.</desc>
+  <path d="M41 9H59L57 37L50 50L43 37Z" fill="#8199A9" stroke="#345363" stroke-width="1.2"/>
+  <path d="M50 9H59L57 37L50 50Z" fill="#4B7089"/>
+  <path d="M20 64L50 48L80 64L50 80Z" fill="#54D4C6" stroke="#15576E" stroke-width="1.3"/>
+  <path d="M20 64L50 80V95L20 79Z" fill="#239DAA" stroke="#15576E" stroke-width="1.3"/>
+  <path d="M50 80L80 64V79L50 95Z" fill="#0C7188" stroke="#15576E" stroke-width="1.3"/>
+</svg>
