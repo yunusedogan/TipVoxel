@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""TipVoxel 1.0: clean HDF5 viewer, exact-coordinate interpolation,
+"""TipVoxel 1.1: clean HDF5 viewer, exact-coordinate interpolation,
 empirical-noise simulation, CLI and Windows Tkinter GUI.
 
 Data are HDF5 Current[y,x,z] in nA and FrequencyShift[y,x,z] in Hz.
@@ -70,12 +70,12 @@ VIEWS = {
 DEFAULT_SEED = 2026
 MAX_RELATIVE_Z_A = 1000.0  # Strict upper bound on an entered relative Z coordinate.
 APP_NAME = 'TipVoxel'
-APP_VERSION = '1.0'
+APP_VERSION = '1.1'
 APP_TITLE = f'{APP_NAME} {APP_VERSION}'
 SOFTWARE_VERSION = APP_VERSION  # backwards compatible test/API alias
-ICON_PNG = 'TipVoxel_1_0_256.png'  # single high-resolution GUI window icon
-BRAND_HEADER_PNG = 'TipVoxel_1_0_brand_64.png'  # anti-aliased 64 px UI artwork
-BRAND_ABOUT_PNG = 'TipVoxel_1_0_brand_96.png'  # anti-aliased 96 px About artwork
+ICON_PNG = 'TipVoxel_1_1_256.png'  # single high-resolution GUI window icon
+BRAND_HEADER_PNG = 'TipVoxel_1_1_brand_64.png'  # anti-aliased 64 px UI artwork
+BRAND_ABOUT_PNG = 'TipVoxel_1_1_brand_96.png'  # anti-aliased 96 px About artwork
 
 NOISE_KEY_RESOLUTION_A = 1e-6
 _U64_MASK = (1 << 64) - 1
@@ -1412,7 +1412,7 @@ def cli_main(args):
         cur, df = scaled_noise_plane(data,noise_profiles,args.seed,k)
     else:
         cur, df = data.current, data.df
-    destination = Path(args.output_dir).expanduser().resolve() if args.output_dir else filename.parent / 'TipVoxel_1_0_exports'
+    destination = Path(args.output_dir).expanduser().resolve() if args.output_dir else filename.parent / 'TipVoxel_1_1_exports'
     paths = export_pngs(data,cur,df,settings,args.noise,args.seed,destination,
                        surface_config=surface_config,noise_multiplier=k)
     for path in paths:
@@ -1542,9 +1542,9 @@ def launch_gui(initial_file=None, startup_settings=None, startup_noise=True,
                 v.trace_add('write',lambda *_:self._mark_query_pending())
             self.root.protocol('WM_DELETE_WINDOW',self.close)
             self.root.bind('<Control-o>',lambda e:self.open_dialog())
-            self.root.bind('<Control-s>',lambda e:self.export_visible())
+            self.root.bind('<Control-s>',lambda e:self._shortcut_export())
             self.root.bind('<Return>',self._enter)
-            self.root.bind('<Escape>',self._clear_marker)
+            self.root.bind('<Escape>',self._escape)
             self.root.after(60,self._poll_worker)
             file_to_open=Path(initial_file) if initial_file else resolve_file(None)
             if file_to_open.is_file():
@@ -1620,7 +1620,8 @@ def launch_gui(initial_file=None, startup_settings=None, startup_noise=True,
             nav=ttk.Frame(self.root,padding=(18,3));nav.pack(fill='x')
             self.mode_buttons={}
             for title,subtitle in [('Image Viewer','2D planes · 3D surface · export'),
-                                   ('Point Query','Numerical Current and Δf at XYZ')]:
+                                   ('Point Query','Numerical Current and Δf at XYZ'),
+                                   ('Probe Dynamics','Simulate probe motion and response')]:
                 btn=ttk.Button(nav,text=f'{title}\n{subtitle}',
                                command=lambda m=title:self._set_mode(m))
                 btn.pack(side='left',fill='x',expand=True,padx=(0,10))
@@ -1635,14 +1636,16 @@ def launch_gui(initial_file=None, startup_settings=None, startup_noise=True,
             self.query_frame=ttk.Frame(self.content)
             self._create_view(self.viewer_frame)
             self._create_query(self.query_frame)
+            from TipVoxel_Dynamics_GUI import DynamicsPanel
+            self.dynamics_frame=DynamicsPanel(self.content)
             self._set_mode('Image Viewer')
-            bottom=ttk.Frame(self.root,padding=(9,5));bottom.pack(fill='x',side='bottom')
+            bottom=ttk.Frame(self.root,padding=(9,5));self._bottom=bottom;bottom.pack(fill='x',side='bottom')
             # Mouse values are transient and belong at bottom-left;
             # operational warnings retain a separate, right-aligned status.
-            ttk.Label(bottom,textvariable=self.hover_var,anchor='w').pack(side='left',fill='x',expand=True)
+            self._bottom_hover=ttk.Label(bottom,textvariable=self.hover_var,anchor='w');self._bottom_hover.pack(side='left',fill='x',expand=True)
             self.busy=ttk.Progressbar(bottom,mode='indeterminate',length=110)
             self.busy.pack(side='right',padx=(10,2))
-            ttk.Label(bottom,textvariable=self.status_var,anchor='e',width=39).pack(side='right',padx=(8,0))
+            self._bottom_status=ttk.Label(bottom,textvariable=self.status_var,anchor='e',width=39);self._bottom_status.pack(side='right',padx=(8,0))
 
         def _sync_mode_buttons(self):
             for name,button in self.mode_buttons.items():
@@ -1652,17 +1655,38 @@ def launch_gui(initial_file=None, startup_settings=None, startup_noise=True,
         def _set_mode(self,mode):
             self.mode_var.set(mode)
             self._sync_mode_buttons()
-            self.viewer_frame.pack_forget();self.query_frame.pack_forget()
-            target=self.viewer_frame if mode=='Image Viewer' else self.query_frame
+            self.viewer_frame.pack_forget();self.query_frame.pack_forget();self.dynamics_frame.pack_forget()
+            target={'Image Viewer':self.viewer_frame,'Point Query':self.query_frame,'Probe Dynamics':self.dynamics_frame}[mode]
             target.pack(fill='both',expand=True)
+            if hasattr(self,'_bottom_hover'):
+                dynamic=mode=='Probe Dynamics'
+                self._bottom_hover.configure(textvariable=self.dynamics_frame.status if dynamic else self.hover_var)
+                self._bottom_status.configure(textvariable=self.dynamics_frame.status if dynamic else self.status_var)
+                if dynamic:
+                    self._bottom.pack_configure(before=self.content)
+                    self._bottom_status.pack_forget();self.busy.pack_forget()
+                elif not self._bottom_status.winfo_manager():
+                    self._bottom.pack_configure(after=self.content)
+                    self.busy.pack(side='right',padx=(10,2));self._bottom_status.pack(side='right',padx=(8,0))
+
+        def _escape(self,event=None):
+            if self.mode_var.get()=='Probe Dynamics':return self.dynamics_frame.handle_escape(event)
+            return self._clear_marker(event)
 
         def _enter(self,event=None):
-            if isinstance(event.widget,ttk.Combobox):
+            if self.mode_var.get()=='Probe Dynamics' and event is not None:return self.dynamics_frame.handle_enter(event)
+            if event is not None and isinstance(event.widget,ttk.Combobox):
                 return
             if self.mode_var.get()=='Point Query':
                 self.query_point()
+            elif self.mode_var.get()=='Probe Dynamics':
+                self.dynamics_frame.measure()
             else:
                 self.request_plane()
+
+        def _shortcut_export(self):
+            if self.mode_var.get()=='Probe Dynamics':self.dynamics_frame.export()
+            elif self.mode_var.get()=='Image Viewer':self.export_visible()
 
         def _create_view(self,parent):
             paned=ttk.Panedwindow(parent,orient='horizontal')
@@ -2107,9 +2131,13 @@ def launch_gui(initial_file=None, startup_settings=None, startup_noise=True,
             messagebox.showerror('AFM–STM DataTool',str(exc),parent=self.root)
 
         def load_file(self,path):
+            if self.dynamics_frame.busy:
+                self.status_var.set('Finish the dynamics operation first.');return
             try:
                 with CleanDataReader(path) as r:
                     axes={k:v.copy() for k,v in r.axes.items()}
+                    attrs={k:_decode_attr(r.h5.attrs.get(k,'missing')) for k in ('resonance_frequency','resonance_frequency_unit','oscillation_amplitude','oscillation_amplitude_unit') if k in r.h5.attrs}
+                if self.dynamics_frame.ready and len(self.dynamics_frame._measurements)>1 and not messagebox.askokcancel('Change dataset?','The current simulation history will be cleared. Export results first if you want to keep them.',parent=self.root):return
                 with self._work_lock:
                     self.latest_request+=1
                     self._pending=None
@@ -2140,6 +2168,7 @@ def launch_gui(initial_file=None, startup_settings=None, startup_noise=True,
                 self.go_query.configure(state='disabled')
                 self._mark_query_pending()
                 self.file_var.set(self.path.name)
+                self.dynamics_frame.dataset_changed(self.path,axes,attrs)
                 self.plane_var.set('xy')
                 self._suppress_stale=True
                 self.coord_var.set(f"{float(axes['z'][0]):.9g}")
@@ -2148,6 +2177,8 @@ def launch_gui(initial_file=None, startup_settings=None, startup_noise=True,
             except Exception as exc:self._show_exception(exc)
 
         def open_dialog(self):
+            if self.dynamics_frame.busy:
+                self.status_var.set('Finish the dynamics operation first.');return
             selected=filedialog.askopenfilename(title='Open clean AFM–STM HDF5',
                    filetypes=[('HDF5 files','*.h5 *.hdf5'),('All files','*.*')],parent=self.root)
             if selected:self.load_file(selected)
@@ -2839,7 +2870,7 @@ def launch_gui(initial_file=None, startup_settings=None, startup_noise=True,
                     zoom=self._zoom_bounds
                     if zoom is None:
                         raise DataToolError('Choose Zoom/Pan first, or select Full Image.')
-                default=self.path.parent/'TipVoxel_1_0_exports'
+                default=self.path.parent/'TipVoxel_1_1_exports'
                 default.mkdir(parents=True,exist_ok=True)
                 clean,cur,df=self.clean_plane,self._shown_current,self._shown_df
                 noise,seed,multiplier=self._shown_noise,self._shown_seed,self._shown_noise_multiplier
@@ -2869,7 +2900,7 @@ def launch_gui(initial_file=None, startup_settings=None, startup_noise=True,
                     if self._zoom_bounds is None:
                         raise DataToolError('Choose Zoom/Pan first, or select Full Image.')
                     zoom=self._zoom_bounds
-                default=self.path.parent/'TipVoxel_1_0_exports'
+                default=self.path.parent/'TipVoxel_1_1_exports'
                 default.mkdir(parents=True,exist_ok=True)
                 clean,cur,df=self.clean_plane,self._shown_current,self._shown_df
                 noise,seed,multiplier=self._shown_noise,self._shown_seed,self._shown_noise_multiplier
@@ -3001,7 +3032,31 @@ actual exported ranges, palette, scale, camera and other applied settings.
 Metadata can be read with Pillow; external editors may strip it.
 
 KEYS
-Ctrl+O: Open HDF5   Ctrl+S: Export Visible   Enter: Update/Query\nEsc: Clear image marker (numerical results are preserved)
+PROBE DYNAMICS
+Initialize a run, set target XYZ and dwell, then Move & Measure or Hold.
+Instrument settings require a reset. Pending entries do not change active run data.
+Z time constant is the first-order scanner response constant (63.2% of a step after one time constant).
+Current is equilibrium at actual XYZ; PLL readout is dynamic.
+No temporal noise or current amplifier response.
+History lists target XYZ. Plots shows recorded samples (not continuous trajectories).
+Open Z-Step Demo opens an independent run with user-selected sampling interval.
+The demo uses the entered settings, even if not applied to the main run.
+Zoom Area, Pan and mouse-wheel zoom are bounded; Reset View restores all panels.
+Time axes are linked; signal axes are independent. PNG export uses the full view.
+Manual Z step: initialize (10,10,1) Å, target (10,10,3) Å, dwell 50 ms.
+Drift example: (0.50,-0.25,0.10) Å/s with 1000 ms dwell (CoPc dataset).
+Export Results lets you choose CSV + JSON and one or more full-view 300 DPI PNGs.
+Target is the requested position; Scanner Z is before drift. Actual includes scanner response and drift.
+Equilibrium (map) is the frequency shift at actual XYZ; PLL readout is the simulated phase-locked loop output.
+Tracking error is PLL Δf readout minus equilibrium Δf. Dwell is the simulated time before recording.
+Fit Y fits the visible drawn signal segments without changing the time limits. Fixed reference lines do not force a wider fit. No extra samples are generated.
+Markers appear when at most 30 samples are visible: open circles = initialization; filled circles = measurements.
+Connecting lines are visual guides, not extra measurements. Cursor readout is an axis coordinate.
+The default export folder is TipVoxel_1_1_exports/Probe_Dynamics beside the HDF5.
+Browse opens the nearest existing directory; the last successful destination is remembered until dataset change or exit.
+See docs/Probe_Dynamics.md and docs/Python_API.md.
+
+Ctrl+O: Open HDF5   Ctrl+S: Export Image or Results   Enter: Update/Query/Measure\nEsc: Clear image marker (numerical results are preserved)
 
 The first displayed Z is the dataset's Zmin, NOT absolute tip–sample separation.
 For CLI examples and installation instructions see README.md.''' 
@@ -3010,7 +3065,7 @@ For CLI examples and installation instructions see README.md.'''
         def show_about(self):
             pop=tk.Toplevel(self.root)
             pop.title(f'About {APP_TITLE}')
-            pop.geometry('565x270')
+            pop.geometry('625x310')
             pop.resizable(False,False)
             self._apply_window_icon(pop)
             frm=ttk.Frame(pop,padding=22)
@@ -3024,6 +3079,7 @@ For CLI examples and installation instructions see README.md.'''
             ttk.Label(identity,text='3D AFM/STM Data Visualization and Analysis').pack(anchor='w',pady=(4,0))
             ttk.Separator(frm).pack(fill='x',pady=(0,14))
             ttk.Label(frm,text='Software development: Yunus E. Dogan').pack(anchor='w',pady=3)
+            ttk.Label(frm,text='Probe dynamics model: Surya Prakash Reddy Mandalreddy').pack(anchor='w',pady=3)
             ttk.Label(frm,text='Contact: yunus.dogan@yale.edu').pack(anchor='w',pady=3)
             ttk.Button(frm,text='Close',command=pop.destroy).pack(side='bottom',anchor='e')
             pop.transient(self.root)
@@ -3068,8 +3124,9 @@ For CLI examples and installation instructions see README.md.'''
             if self.axes is not None:self._plane_changed()
 
         def close(self):
+            if self._closing:return
             self._closing=True
-            self.root.destroy()
+            self.dynamics_frame.shutdown(self.root.destroy)
 
     if sys.platform == 'win32':
         # Give the Windows taskbar a stable identity for TipVoxel instead of

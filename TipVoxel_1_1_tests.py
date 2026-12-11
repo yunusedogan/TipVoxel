@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Automated numerical/CLI/rendering tests for TipVoxel 1.0.
+"""Automated numerical/CLI/rendering tests for TipVoxel 1.1.
 
 Creates ONLY small synthetic HDF5 files in a temporary directory; does NOT
 require the user's ~1 GiB HDF5 or alter their real data. No GUI display needed.
-Run: py TipVoxel_1_0_tests.py
+Run: py TipVoxel_1_1_tests.py
 """
 from __future__ import annotations
 
@@ -22,15 +22,15 @@ import h5py
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent
-SCRIPT = ROOT / 'TipVoxel_1_0.py'
+SCRIPT = ROOT / 'TipVoxel_1_1.py'
 spec = importlib.util.spec_from_file_location('afm_stm_tool',SCRIPT)
 tool = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = tool
 spec.loader.exec_module(tool)
 
 
-# SHA256 of normalized ASTs for mathematical functions in the validated 1.0 baseline.
-RELEASE_1_0_CORE_HASHES={'axis_bracket': 'd92e41743529dcb496aca8736351c44a52ffe0bd4b1cb129223398e47e193208', 'weighted_pair': '99d13ae329051231c76b81f8a1f1bee24fe8ddcd497eb61311734841b847173a', '_open_validate': '758bd03313f9d781d6c95f68a04d79c76502fc05597c977c9f654c72f1c2beb7', 'pchip_sigma': '45f400db74fe8f7fc394bf13cee7ae1c75f15ea76dbe7681d407ae925c65075e', 'gaussian_at_coordinates': '83361d9fccbc503356395abbc9cf3272dad53c645b0a4dbe8dbff85df08142ff', 'add_noise_to_plane': 'b60779d45ddcae61935fda8af2d77a8943bd3b5c52b7395c10457e58f19b959a', 'add_noise_to_point': '80a189a0245d4d99cbec41901affaf1bff7e3d2a454955f23c202def4429c508', 'combined_hsv': '7901b52a0a1ab07223a89ac885cbe3d911c95a82766924df2616b30af574dbd0', 'combined_legend': 'f84c8c2b7148188be0c996c3fc7d3ce85dd57770cfc611ebfc9b3b2f938160be', 'bilinear_plane_value': '12a2884636b36e971f41c5d5a6ab6973199da83f9e1e33f2bb6980c83e737bc3', 'finite_limits': '4c9e9a226985c8b43ae5ea297ec81810b3daf5f306cd2c4c9a4e7f39ca40d052', 'transform_current': 'b4cabd5f072305ef8313d98d47b3097c5e4f4099b074ba2ba86f1f57ba646d58', 'panel_color_data': '1c89ccdc7f5aefc015a316cfd1e391012a13c29b17ecc9518601530219ebcd8a'}
+# SHA256 of protected source definitions from the validated 1.0 baseline (LF normalized).
+RELEASE_1_0_CORE_HASHES={'axis_bracket': 'be41a67de165889ec9b164add41fa5eba4788498f2e117faeb2ec604a725c026', 'weighted_pair': '77eaa0ecf648bd614428d3bb59fd0cf385b2ac694c9e3835282b0c89ad68ae5f', '_open_validate': '2b8e49b5c987248d99864260ba8759126e5f4ceb93b8b7b9772451f21c447516', 'pchip_sigma': '89433fa5bfb2c847c4915338a92f0a17ec3c3e8ad9a5a3f7ec58a961515f622b', 'gaussian_at_coordinates': 'b7cd350c9570a7ec9d51bf879b948336cef21d5835b8fff0ab21aa5150bfb41f', 'add_noise_to_plane': '4b33b4ab6504d3255947607e80f212fdba078e01e96d59d2acd17282ee2b121d', 'add_noise_to_point': '77b045bcb00ccc3adb9cc7cef911da0b05c511ae7bec79a0c7edccef5b2f6a8c', 'combined_hsv': 'fcb5e24cca27e22bc5f8fec9dbbf2a05504df1f858d64bf9c11ac72b94942931', 'combined_legend': 'ec9537d604f65d961e31326f701f5f33d487f6f89e7efb69acf829463a0dc0e6', 'bilinear_plane_value': 'df523d54b09e9951b77573208cc8da4ce5c19f5bee31017fd50e6d0ac9032774', 'finite_limits': 'cf680837e75d3f076629ed3feadccd18390fc671f96a070bdb9b9a473b5e66ce', 'transform_current': '711fe1dec98fd62aed957af8d0653e286cdb839f1bd7b00d21dddf57d752a5f1', 'panel_color_data': 'd0e6a34b1482ef49c39a0ad87c4287764fda3e9fffbe4be876316dfd9800a3e1'}
 
 def make_h5(path: Path):
     # Purposefully non-symmetric X/Y dimensions & different magnitudes:
@@ -679,7 +679,7 @@ class TestUpdatedViewport(unittest.TestCase):
 
 class TestRelease10UIContracts(unittest.TestCase):
     def test_version_seed_default_and_cli_opt_in(self):
-        self.assertEqual(tool.SOFTWARE_VERSION,'1.0')
+        self.assertEqual(tool.SOFTWARE_VERSION,'1.1')
         self.assertEqual(tool.DEFAULT_SEED,2026)
         clean_args=tool.create_parser().parse_args(['-z','1'])
         self.assertFalse(clean_args.noise)
@@ -687,8 +687,8 @@ class TestRelease10UIContracts(unittest.TestCase):
         self.assertTrue(tool.create_parser().parse_args(['--noise','-z','1']).noise)
         completed=subprocess.run([sys.executable,str(SCRIPT),'--version'],capture_output=True,
                                  text=True,check=True)
-        self.assertEqual(completed.stdout.strip(),'TipVoxel 1.0')
-        self.assertEqual(tool.APP_TITLE,'TipVoxel 1.0')
+        self.assertEqual(completed.stdout.strip(),'TipVoxel 1.1')
+        self.assertEqual(tool.APP_TITLE,'TipVoxel 1.1')
 
     def test_render_xy_labels_and_noise_titles(self):
         x=np.arange(4.,dtype=float)*.1
@@ -818,22 +818,13 @@ class TestRelease10UIContracts(unittest.TestCase):
 
     def test_scientific_core_unchanged_since_release_1_0(self):
         """Regression guard: modified UI must not change clean/noise mathematics."""
-        import ast,hashlib
-        tree=ast.parse(SCRIPT.read_text(encoding='utf-8'))
-        def funcs(tree):
-            return {n.name:ast.dump(n,include_attributes=False) for n in tree.body
-                    if isinstance(n,ast.FunctionDef)}
-        after=funcs(tree)
-        protected=('axis_bracket','weighted_pair','_open_validate',
-             'pchip_sigma','gaussian_at_coordinates','add_noise_to_plane',
-             'add_noise_to_point','combined_hsv','combined_legend',
-             'bilinear_plane_value','finite_limits','transform_current',
-             'panel_color_data')
-        for name in protected:
-            self.assertIn(name,after)
-            digest=hashlib.sha256(after[name].encode('utf-8')).hexdigest()
-            self.assertEqual(digest,RELEASE_1_0_CORE_HASHES[name],
-                             f'Numerical function modified: {name}')
+        from scientific_source_hash import definition_hashes
+        after = definition_hashes(SCRIPT.read_text(encoding='utf-8'))
+        for name, expected in RELEASE_1_0_CORE_HASHES.items():
+            self.assertIn(name, after)
+            self.assertEqual(after[name], expected,
+                             f'Protected source modified: {name}')
+
 
 class TestConstantSignalDisplay(unittest.TestCase):
     def make_plane(self, current, df, orientation='xy'):
@@ -964,7 +955,7 @@ class TestExportProvenance(unittest.TestCase):
             tool.export_visible_composite_png(plane,cur,df,settings,True,seed,dest,('Current','Combined'),surface_config=config,noise_multiplier=2.5)
             with Image.open(dest) as im:
                 info=json.loads(im.info['Description'])
-                self.assertEqual(im.info['Software'],'TipVoxel 1.0')
+                self.assertEqual(im.info['Software'],'TipVoxel 1.1')
                 self.assertEqual(info['random_seed'],seed)
                 self.assertEqual(info['noise_multiplier'],2.5)
                 self.assertTrue(info['synthetic_z_extension'])
@@ -979,7 +970,7 @@ class TestExportProvenance(unittest.TestCase):
 def gui_smoke_test():
     """Optional realistic GUI integration test; needs an available Tk display.
 
-    Run on Windows: py TipVoxel_1_0_tests.py --gui-smoke
+    Run on Windows: py TipVoxel_1_1_tests.py --gui-smoke
     Automatically tests UI transitions, synthetic point query, PNG export;
     doesn't touch the real HDF5 and closes itself.
     """
@@ -1210,7 +1201,7 @@ def gui_extended_smoke_test():
 def gui_release10_smoke_test():
     """Release 1.0 end-to-end actual Matplotlib-click and UX regression.
 
-    Windows: py TipVoxel_1_0_tests.py --gui-release-smoke
+    Windows: py TipVoxel_1_1_tests.py --gui-release-smoke
     Uses only Matplotlib/Tkinter and a temporary synthetic HDF5 file.
     """
     from matplotlib.backend_bases import MouseEvent
@@ -1305,20 +1296,20 @@ def gui_release10_smoke_test():
 
 
 class TestTipVoxelReleaseAssets(unittest.TestCase):
-    """Protect TipVoxel 1.0 packaging/branding, separate from scientific math."""
+    """Protect TipVoxel 1.1 packaging/branding, separate from scientific math."""
 
     def test_version_name_and_relative_h5(self):
-        self.assertEqual(tool.APP_TITLE, 'TipVoxel 1.0')
-        self.assertEqual(tool.APP_VERSION, '1.0')
-        self.assertEqual(tool.BRAND_HEADER_PNG, 'TipVoxel_1_0_brand_64.png')
-        self.assertEqual(tool.BRAND_ABOUT_PNG, 'TipVoxel_1_0_brand_96.png')
+        self.assertEqual(tool.APP_TITLE, 'TipVoxel 1.1')
+        self.assertEqual(tool.APP_VERSION, '1.1')
+        self.assertEqual(tool.BRAND_HEADER_PNG, 'TipVoxel_1_1_brand_64.png')
+        self.assertEqual(tool.BRAND_ABOUT_PNG, 'TipVoxel_1_1_brand_96.png')
         self.assertEqual(tool.resolve_file(None), ROOT / 'CoPc_Current_FrequencyShift_clean.h5')
         self.assertEqual(tool.DEFAULT_FILE, 'CoPc_Current_FrequencyShift_clean.h5')
         self.assertNotIn('C:\\Users\\', SCRIPT.read_text(encoding='utf-8'))
 
     def test_approved_svg_five_paths_unmodified(self):
         import xml.etree.ElementTree as ET
-        svg=ROOT/'TipVoxel_1_0.svg'
+        svg=ROOT/'TipVoxel_1_1.svg'
         self.assertTrue(svg.is_file())
         root=ET.parse(svg).getroot()
         self.assertEqual(root.attrib['viewBox'], '0 0 100 100')
@@ -1337,7 +1328,7 @@ class TestTipVoxelReleaseAssets(unittest.TestCase):
     def test_rgba_icon_files_and_multisize_ico(self):
         import struct
         for sz in (16,24,32,48,64,128,256,1024):
-            filename='TipVoxel_1_0.png' if sz==1024 else f'TipVoxel_1_0_{sz}.png'
+            filename='TipVoxel_1_1.png' if sz==1024 else f'TipVoxel_1_1_{sz}.png'
             data=(ROOT/filename).read_bytes()
             self.assertTrue(data.startswith(b'\x89PNG\r\n\x1a\n'))
             w,h=struct.unpack('>II',data[16:24])
@@ -1349,7 +1340,7 @@ class TestTipVoxelReleaseAssets(unittest.TestCase):
             self.assertTrue(raw_brand.startswith(b'\x89PNG\r\n\x1a\n'))
             self.assertEqual(struct.unpack('>II', raw_brand[16:24]),(size,size))
             self.assertEqual(raw_brand[25],6)
-        raw=(ROOT/'TipVoxel_1_0.ico').read_bytes()
+        raw=(ROOT/'TipVoxel_1_1.ico').read_bytes()
         self.assertEqual(struct.unpack('<HHH',raw[:6]),(0,1,7))
         available=[]
         for i in range(7):
@@ -1361,8 +1352,8 @@ class TestTipVoxelReleaseAssets(unittest.TestCase):
         self.assertEqual(available,[16,24,32,48,64,128,256])
 
     def test_launcher_is_relative_to_own_directory(self):
-        launcher=(ROOT/'Launch_TipVoxel_1_0.pyw').read_text(encoding='utf-8')
-        self.assertIn("Path(__file__).resolve().parent / 'TipVoxel_1_0.py'", launcher)
+        launcher=(ROOT/'Launch_TipVoxel_1_1.pyw').read_text(encoding='utf-8')
+        self.assertIn("Path(__file__).resolve().parent / 'TipVoxel_1_1.py'", launcher)
         self.assertIn("runpy.run_path(str(PROGRAM), run_name='__main__')", launcher)
         self.assertIn('show_failure',launcher)
         self.assertTrue((ROOT/'requirements.txt').is_file())
@@ -1379,7 +1370,7 @@ class TestTipVoxelReleaseAssets(unittest.TestCase):
             from PIL import Image
             for path in outputs:
                 with Image.open(path) as im:
-                    self.assertEqual(im.info['Software'],'TipVoxel 1.0')
+                    self.assertEqual(im.info['Software'],'TipVoxel 1.1')
             self.assertTrue(all(p.is_file() for p in outputs))
 
 
@@ -1395,7 +1386,7 @@ def gui_branding_smoke_test():
         make_h5(h5)
         def ready(app):
             try:
-                assert app.root.title() == 'TipVoxel 1.0'
+                assert app.root.title() == 'TipVoxel 1.1'
                 assert app._brand_icon is not None
                 assert app._brand_icon.width() == 64
                 assert app._brand_about_icon is not None
@@ -1404,7 +1395,7 @@ def gui_branding_smoke_test():
                 app.show_about()
                 about=[w for w in app.root.winfo_children() if isinstance(w,tk.Toplevel)]
                 assert len(about)==1, f'Unexpected extra window: {about}'
-                assert about[0].title()=='About TipVoxel 1.0'
+                assert about[0].title()=='About TipVoxel 1.1'
                 def labels(widget):
                     found=[]
                     for child in widget.winfo_children():
@@ -1424,7 +1415,7 @@ def gui_branding_smoke_test():
                 app.root.after(150,app.close)
         tool.launch_gui(h5,_test_hook=ready)
     if failures:raise AssertionError('\n'.join(failures))
-    print('PASS: TipVoxel 1.0 GUI title, bundled logo and on-demand About panel.')
+    print('PASS: TipVoxel 1.1 GUI title, bundled logo and on-demand About panel.')
 
 def gui_z_extension_smoke_test():
     """GUI regression: real upper Z, slider cap, invalid entry, Point Query."""
@@ -1817,7 +1808,10 @@ def gui_viewport_smoke_test():
 
 
 if __name__=='__main__':
-    if '--gui-viewport-smoke' in sys.argv:
+    if '--gui-dynamics-smoke' in sys.argv:
+        from test_dynamics_gui import run
+        run()
+    elif '--gui-viewport-smoke' in sys.argv:
         gui_viewport_smoke_test()
     elif '--gui-3d-noise-smoke' in sys.argv:
         gui_3d_noise_smoke_test()

@@ -1,0 +1,3605 @@
+{
+  "description": "Anonymized real v3 setup observations; no native input replay or historical PASS reclassification. Two samples only; new three-sample stability must be measured on Windows.",
+  "cases": [
+    {
+      "layout": "left",
+      "scenario": "Plot",
+      "attempt": 1,
+      "target": 1,
+      "monitors": [
+        {
+          "monitor": 1,
+          "monitor_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "work": [
+            0,
+            0,
+            1920,
+            1032
+          ],
+          "primary": true
+        },
+        {
+          "monitor": 2,
+          "monitor_rect": [
+            -2560,
+            -204,
+            0,
+            1396
+          ],
+          "work": [
+            -2560,
+            -204,
+            0,
+            1312
+          ],
+          "primary": false
+        }
+      ],
+      "before": {
+        "outer": [
+          352,
+          96,
+          1568,
+          935
+        ],
+        "tk_size": [
+          1200,
+          800
+        ],
+        "content": [
+          360,
+          127,
+          1560,
+          927
+        ],
+        "logical_outer": [
+          352,
+          96,
+          1568,
+          935
+        ],
+        "logical_content": [
+          360,
+          127,
+          1560,
+          927
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 1,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "after": {
+        "outer": [
+          -1306,
+          -87,
+          -90,
+          752
+        ],
+        "tk_size": [
+          1200,
+          800
+        ],
+        "content": [
+          -1298,
+          -56,
+          -98,
+          744
+        ],
+        "logical_outer": [
+          -1306,
+          -87,
+          -90,
+          752
+        ],
+        "logical_content": [
+          -1298,
+          -56,
+          -98,
+          744
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "settled": {
+        "outer": [
+          -1306,
+          -87,
+          -90,
+          752
+        ],
+        "tk_size": [
+          1200,
+          800
+        ],
+        "content": [
+          -1298,
+          -56,
+          -98,
+          744
+        ],
+        "logical_outer": [
+          -1306,
+          -87,
+          -90,
+          752
+        ],
+        "logical_content": [
+          -1298,
+          -56,
+          -98,
+          744
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "requested_position": [
+        -365,
+        0
+      ],
+      "previous_error": "Native position was not retained"
+    },
+    {
+      "layout": "left",
+      "scenario": "Plot",
+      "attempt": 2,
+      "target": 1,
+      "monitors": [
+        {
+          "monitor": 1,
+          "monitor_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "work": [
+            0,
+            0,
+            1920,
+            1032
+          ],
+          "primary": true
+        },
+        {
+          "monitor": 2,
+          "monitor_rect": [
+            -2560,
+            -204,
+            0,
+            1396
+          ],
+          "work": [
+            -2560,
+            -204,
+            0,
+            1312
+          ],
+          "primary": false
+        }
+      ],
+      "before": {
+        "outer": [
+          352,
+          96,
+          1568,
+          935
+        ],
+        "tk_size": [
+          1200,
+          800
+        ],
+        "content": [
+          360,
+          127,
+          1560,
+          927
+        ],
+        "logical_outer": [
+          352,
+          96,
+          1568,
+          935
+        ],
+        "logical_content": [
+          360,
+          127,
+          1560,
+          927
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 1,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "after": {
+        "outer": [
+          -1236,
+          51,
+          -20,
+          890
+        ],
+        "tk_size": [
+          1200,
+          800
+        ],
+        "content": [
+          -1228,
+          82,
+          -28,
+          882
+        ],
+        "logical_outer": [
+          -1236,
+          51,
+          -20,
+          890
+        ],
+        "logical_content": [
+          -1228,
+          82,
+          -28,
+          882
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "settled": {
+        "outer": [
+          -1236,
+          51,
+          -20,
+          890
+        ],
+        "tk_size": [
+          1200,
+          800
+        ],
+        "content": [
+          -1228,
+          82,
+          -28,
+          882
+        ],
+        "logical_outer": [
+          -1236,
+          51,
+          -20,
+          890
+        ],
+        "logical_content": [
+          -1228,
+          82,
+          -28,
+          882
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "requested_position": [
+        -243,
+        242
+      ],
+      "previous_error": "Native position was not retained"
+    },
+    {
+      "layout": "left",
+      "scenario": "Plot",
+      "attempt": 3,
+      "target": 1,
+      "monitors": [
+        {
+          "monitor": 1,
+          "monitor_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "work": [
+            0,
+            0,
+            1920,
+            1032
+          ],
+          "primary": true
+        },
+        {
+          "monitor": 2,
+          "monitor_rect": [
+            -2560,
+            -204,
+            0,
+            1396
+          ],
+          "work": [
+            -2560,
+            -204,
+            0,
+            1312
+          ],
+          "primary": false
+        }
+      ],
+      "before": {
+        "outer": [
+          352,
+          96,
+          1568,
+          935
+        ],
+        "tk_size": [
+          1200,
+          800
+        ],
+        "content": [
+          360,
+          127,
+          1560,
+          927
+        ],
+        "logical_outer": [
+          352,
+          96,
+          1568,
+          935
+        ],
+        "logical_content": [
+          360,
+          127,
+          1560,
+          927
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 1,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "after": {
+        "outer": [
+          -1341,
+          -87,
+          -125,
+          752
+        ],
+        "tk_size": [
+          1200,
+          800
+        ],
+        "content": [
+          -1333,
+          -56,
+          -133,
+          744
+        ],
+        "logical_outer": [
+          -1341,
+          -87,
+          -125,
+          752
+        ],
+        "logical_content": [
+          -1333,
+          -56,
+          -133,
+          744
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "settled": {
+        "outer": [
+          -1341,
+          -87,
+          -125,
+          752
+        ],
+        "tk_size": [
+          1200,
+          800
+        ],
+        "content": [
+          -1333,
+          -56,
+          -133,
+          744
+        ],
+        "logical_outer": [
+          -1341,
+          -87,
+          -125,
+          752
+        ],
+        "logical_content": [
+          -1333,
+          -56,
+          -133,
+          744
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "requested_position": [
+        -426,
+        0
+      ],
+      "previous_error": "Native position was not retained"
+    },
+    {
+      "layout": "left",
+      "scenario": "Plot",
+      "attempt": 4,
+      "target": 1,
+      "monitors": [
+        {
+          "monitor": 1,
+          "monitor_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "work": [
+            0,
+            0,
+            1920,
+            1032
+          ],
+          "primary": true
+        },
+        {
+          "monitor": 2,
+          "monitor_rect": [
+            -2560,
+            -204,
+            0,
+            1396
+          ],
+          "work": [
+            -2560,
+            -204,
+            0,
+            1312
+          ],
+          "primary": false
+        }
+      ],
+      "before": {
+        "outer": [
+          352,
+          96,
+          1568,
+          935
+        ],
+        "tk_size": [
+          1200,
+          800
+        ],
+        "content": [
+          360,
+          127,
+          1560,
+          927
+        ],
+        "logical_outer": [
+          352,
+          96,
+          1568,
+          935
+        ],
+        "logical_content": [
+          360,
+          127,
+          1560,
+          927
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 1,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "after": {
+        "outer": [
+          -1201,
+          51,
+          15,
+          890
+        ],
+        "tk_size": [
+          1200,
+          800
+        ],
+        "content": [
+          -1193,
+          82,
+          7,
+          882
+        ],
+        "logical_outer": [
+          -1201,
+          51,
+          15,
+          890
+        ],
+        "logical_content": [
+          -1193,
+          82,
+          7,
+          882
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "settled": {
+        "outer": [
+          -1201,
+          51,
+          15,
+          890
+        ],
+        "tk_size": [
+          1200,
+          800
+        ],
+        "content": [
+          -1193,
+          82,
+          7,
+          882
+        ],
+        "logical_outer": [
+          -1201,
+          51,
+          15,
+          890
+        ],
+        "logical_content": [
+          -1193,
+          82,
+          7,
+          882
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "requested_position": [
+        -182,
+        242
+      ],
+      "previous_error": "Native position was not retained"
+    },
+    {
+      "layout": "left",
+      "scenario": "Demo",
+      "attempt": 1,
+      "target": 1,
+      "monitors": [
+        {
+          "monitor": 1,
+          "monitor_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "work": [
+            0,
+            0,
+            1920,
+            1032
+          ],
+          "primary": true
+        },
+        {
+          "monitor": 2,
+          "monitor_rect": [
+            -2560,
+            -204,
+            0,
+            1396
+          ],
+          "work": [
+            -2560,
+            -204,
+            0,
+            1312
+          ],
+          "primary": false
+        }
+      ],
+      "before": {
+        "outer": [
+          352,
+          96,
+          1568,
+          935
+        ],
+        "tk_size": [
+          1200,
+          800
+        ],
+        "content": [
+          360,
+          127,
+          1560,
+          927
+        ],
+        "logical_outer": [
+          352,
+          96,
+          1568,
+          935
+        ],
+        "logical_content": [
+          360,
+          127,
+          1560,
+          927
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 1,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "after": {
+        "outer": [
+          -1306,
+          -87,
+          -90,
+          752
+        ],
+        "tk_size": [
+          1200,
+          800
+        ],
+        "content": [
+          -1298,
+          -56,
+          -98,
+          744
+        ],
+        "logical_outer": [
+          -1306,
+          -87,
+          -90,
+          752
+        ],
+        "logical_content": [
+          -1298,
+          -56,
+          -98,
+          744
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "settled": {
+        "outer": [
+          -1306,
+          -87,
+          -90,
+          752
+        ],
+        "tk_size": [
+          1200,
+          800
+        ],
+        "content": [
+          -1298,
+          -56,
+          -98,
+          744
+        ],
+        "logical_outer": [
+          -1306,
+          -87,
+          -90,
+          752
+        ],
+        "logical_content": [
+          -1298,
+          -56,
+          -98,
+          744
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "requested_position": [
+        -365,
+        0
+      ],
+      "previous_error": "Native position was not retained"
+    },
+    {
+      "layout": "left",
+      "scenario": "Demo",
+      "attempt": 2,
+      "target": 1,
+      "monitors": [
+        {
+          "monitor": 1,
+          "monitor_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "work": [
+            0,
+            0,
+            1920,
+            1032
+          ],
+          "primary": true
+        },
+        {
+          "monitor": 2,
+          "monitor_rect": [
+            -2560,
+            -204,
+            0,
+            1396
+          ],
+          "work": [
+            -2560,
+            -204,
+            0,
+            1312
+          ],
+          "primary": false
+        }
+      ],
+      "before": {
+        "outer": [
+          352,
+          96,
+          1568,
+          935
+        ],
+        "tk_size": [
+          1200,
+          800
+        ],
+        "content": [
+          360,
+          127,
+          1560,
+          927
+        ],
+        "logical_outer": [
+          352,
+          96,
+          1568,
+          935
+        ],
+        "logical_content": [
+          360,
+          127,
+          1560,
+          927
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 1,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "after": {
+        "outer": [
+          -1236,
+          51,
+          -20,
+          890
+        ],
+        "tk_size": [
+          1200,
+          800
+        ],
+        "content": [
+          -1228,
+          82,
+          -28,
+          882
+        ],
+        "logical_outer": [
+          -1236,
+          51,
+          -20,
+          890
+        ],
+        "logical_content": [
+          -1228,
+          82,
+          -28,
+          882
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "settled": {
+        "outer": [
+          -1236,
+          51,
+          -20,
+          890
+        ],
+        "tk_size": [
+          1200,
+          800
+        ],
+        "content": [
+          -1228,
+          82,
+          -28,
+          882
+        ],
+        "logical_outer": [
+          -1236,
+          51,
+          -20,
+          890
+        ],
+        "logical_content": [
+          -1228,
+          82,
+          -28,
+          882
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "requested_position": [
+        -243,
+        242
+      ],
+      "previous_error": "Native position was not retained"
+    },
+    {
+      "layout": "left",
+      "scenario": "Demo",
+      "attempt": 3,
+      "target": 1,
+      "monitors": [
+        {
+          "monitor": 1,
+          "monitor_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "work": [
+            0,
+            0,
+            1920,
+            1032
+          ],
+          "primary": true
+        },
+        {
+          "monitor": 2,
+          "monitor_rect": [
+            -2560,
+            -204,
+            0,
+            1396
+          ],
+          "work": [
+            -2560,
+            -204,
+            0,
+            1312
+          ],
+          "primary": false
+        }
+      ],
+      "before": {
+        "outer": [
+          352,
+          96,
+          1568,
+          935
+        ],
+        "tk_size": [
+          1200,
+          800
+        ],
+        "content": [
+          360,
+          127,
+          1560,
+          927
+        ],
+        "logical_outer": [
+          352,
+          96,
+          1568,
+          935
+        ],
+        "logical_content": [
+          360,
+          127,
+          1560,
+          927
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 1,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "after": {
+        "outer": [
+          -1341,
+          -87,
+          -125,
+          752
+        ],
+        "tk_size": [
+          1200,
+          800
+        ],
+        "content": [
+          -1333,
+          -56,
+          -133,
+          744
+        ],
+        "logical_outer": [
+          -1341,
+          -87,
+          -125,
+          752
+        ],
+        "logical_content": [
+          -1333,
+          -56,
+          -133,
+          744
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "settled": {
+        "outer": [
+          -1341,
+          -87,
+          -125,
+          752
+        ],
+        "tk_size": [
+          1200,
+          800
+        ],
+        "content": [
+          -1333,
+          -56,
+          -133,
+          744
+        ],
+        "logical_outer": [
+          -1341,
+          -87,
+          -125,
+          752
+        ],
+        "logical_content": [
+          -1333,
+          -56,
+          -133,
+          744
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "requested_position": [
+        -426,
+        0
+      ],
+      "previous_error": "Native position was not retained"
+    },
+    {
+      "layout": "left",
+      "scenario": "Demo",
+      "attempt": 4,
+      "target": 1,
+      "monitors": [
+        {
+          "monitor": 1,
+          "monitor_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "work": [
+            0,
+            0,
+            1920,
+            1032
+          ],
+          "primary": true
+        },
+        {
+          "monitor": 2,
+          "monitor_rect": [
+            -2560,
+            -204,
+            0,
+            1396
+          ],
+          "work": [
+            -2560,
+            -204,
+            0,
+            1312
+          ],
+          "primary": false
+        }
+      ],
+      "before": {
+        "outer": [
+          352,
+          96,
+          1568,
+          935
+        ],
+        "tk_size": [
+          1200,
+          800
+        ],
+        "content": [
+          360,
+          127,
+          1560,
+          927
+        ],
+        "logical_outer": [
+          352,
+          96,
+          1568,
+          935
+        ],
+        "logical_content": [
+          360,
+          127,
+          1560,
+          927
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 1,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "after": {
+        "outer": [
+          -1201,
+          51,
+          15,
+          890
+        ],
+        "tk_size": [
+          1200,
+          800
+        ],
+        "content": [
+          -1193,
+          82,
+          7,
+          882
+        ],
+        "logical_outer": [
+          -1201,
+          51,
+          15,
+          890
+        ],
+        "logical_content": [
+          -1193,
+          82,
+          7,
+          882
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "settled": {
+        "outer": [
+          -1201,
+          51,
+          15,
+          890
+        ],
+        "tk_size": [
+          1200,
+          800
+        ],
+        "content": [
+          -1193,
+          82,
+          7,
+          882
+        ],
+        "logical_outer": [
+          -1201,
+          51,
+          15,
+          890
+        ],
+        "logical_content": [
+          -1193,
+          82,
+          7,
+          882
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "requested_position": [
+        -182,
+        242
+      ],
+      "previous_error": "Native position was not retained"
+    },
+    {
+      "layout": "left",
+      "scenario": "Main Export",
+      "attempt": 1,
+      "target": 1,
+      "monitors": [
+        {
+          "monitor": 1,
+          "monitor_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "work": [
+            0,
+            0,
+            1920,
+            1032
+          ],
+          "primary": true
+        },
+        {
+          "monitor": 2,
+          "monitor_rect": [
+            -2560,
+            -204,
+            0,
+            1396
+          ],
+          "work": [
+            -2560,
+            -204,
+            0,
+            1312
+          ],
+          "primary": false
+        }
+      ],
+      "before": {
+        "outer": [
+          352,
+          96,
+          1568,
+          935
+        ],
+        "tk_size": [
+          1200,
+          800
+        ],
+        "content": [
+          360,
+          127,
+          1560,
+          927
+        ],
+        "logical_outer": [
+          352,
+          96,
+          1568,
+          935
+        ],
+        "logical_content": [
+          360,
+          127,
+          1560,
+          927
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 1,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "after": {
+        "outer": [
+          -1306,
+          -87,
+          -90,
+          752
+        ],
+        "tk_size": [
+          1200,
+          800
+        ],
+        "content": [
+          -1298,
+          -56,
+          -98,
+          744
+        ],
+        "logical_outer": [
+          -1306,
+          -87,
+          -90,
+          752
+        ],
+        "logical_content": [
+          -1298,
+          -56,
+          -98,
+          744
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "settled": {
+        "outer": [
+          -1306,
+          -87,
+          -90,
+          752
+        ],
+        "tk_size": [
+          1200,
+          800
+        ],
+        "content": [
+          -1298,
+          -56,
+          -98,
+          744
+        ],
+        "logical_outer": [
+          -1306,
+          -87,
+          -90,
+          752
+        ],
+        "logical_content": [
+          -1298,
+          -56,
+          -98,
+          744
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "requested_position": [
+        -365,
+        0
+      ],
+      "previous_error": "Native position was not retained"
+    },
+    {
+      "layout": "left",
+      "scenario": "Main Export",
+      "attempt": 2,
+      "target": 1,
+      "monitors": [
+        {
+          "monitor": 1,
+          "monitor_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "work": [
+            0,
+            0,
+            1920,
+            1032
+          ],
+          "primary": true
+        },
+        {
+          "monitor": 2,
+          "monitor_rect": [
+            -2560,
+            -204,
+            0,
+            1396
+          ],
+          "work": [
+            -2560,
+            -204,
+            0,
+            1312
+          ],
+          "primary": false
+        }
+      ],
+      "before": {
+        "outer": [
+          352,
+          96,
+          1568,
+          935
+        ],
+        "tk_size": [
+          1200,
+          800
+        ],
+        "content": [
+          360,
+          127,
+          1560,
+          927
+        ],
+        "logical_outer": [
+          352,
+          96,
+          1568,
+          935
+        ],
+        "logical_content": [
+          360,
+          127,
+          1560,
+          927
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 1,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "after": {
+        "outer": [
+          -1236,
+          51,
+          -20,
+          890
+        ],
+        "tk_size": [
+          1200,
+          800
+        ],
+        "content": [
+          -1228,
+          82,
+          -28,
+          882
+        ],
+        "logical_outer": [
+          -1236,
+          51,
+          -20,
+          890
+        ],
+        "logical_content": [
+          -1228,
+          82,
+          -28,
+          882
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "settled": {
+        "outer": [
+          -1236,
+          51,
+          -20,
+          890
+        ],
+        "tk_size": [
+          1200,
+          800
+        ],
+        "content": [
+          -1228,
+          82,
+          -28,
+          882
+        ],
+        "logical_outer": [
+          -1236,
+          51,
+          -20,
+          890
+        ],
+        "logical_content": [
+          -1228,
+          82,
+          -28,
+          882
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "requested_position": [
+        -243,
+        242
+      ],
+      "previous_error": "Native position was not retained"
+    },
+    {
+      "layout": "left",
+      "scenario": "Main Export",
+      "attempt": 3,
+      "target": 1,
+      "monitors": [
+        {
+          "monitor": 1,
+          "monitor_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "work": [
+            0,
+            0,
+            1920,
+            1032
+          ],
+          "primary": true
+        },
+        {
+          "monitor": 2,
+          "monitor_rect": [
+            -2560,
+            -204,
+            0,
+            1396
+          ],
+          "work": [
+            -2560,
+            -204,
+            0,
+            1312
+          ],
+          "primary": false
+        }
+      ],
+      "before": {
+        "outer": [
+          352,
+          96,
+          1568,
+          935
+        ],
+        "tk_size": [
+          1200,
+          800
+        ],
+        "content": [
+          360,
+          127,
+          1560,
+          927
+        ],
+        "logical_outer": [
+          352,
+          96,
+          1568,
+          935
+        ],
+        "logical_content": [
+          360,
+          127,
+          1560,
+          927
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 1,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "after": {
+        "outer": [
+          -1341,
+          -87,
+          -125,
+          752
+        ],
+        "tk_size": [
+          1200,
+          800
+        ],
+        "content": [
+          -1333,
+          -56,
+          -133,
+          744
+        ],
+        "logical_outer": [
+          -1341,
+          -87,
+          -125,
+          752
+        ],
+        "logical_content": [
+          -1333,
+          -56,
+          -133,
+          744
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "settled": {
+        "outer": [
+          -1341,
+          -87,
+          -125,
+          752
+        ],
+        "tk_size": [
+          1200,
+          800
+        ],
+        "content": [
+          -1333,
+          -56,
+          -133,
+          744
+        ],
+        "logical_outer": [
+          -1341,
+          -87,
+          -125,
+          752
+        ],
+        "logical_content": [
+          -1333,
+          -56,
+          -133,
+          744
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "requested_position": [
+        -426,
+        0
+      ],
+      "previous_error": "Native position was not retained"
+    },
+    {
+      "layout": "left",
+      "scenario": "Main Export",
+      "attempt": 4,
+      "target": 1,
+      "monitors": [
+        {
+          "monitor": 1,
+          "monitor_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "work": [
+            0,
+            0,
+            1920,
+            1032
+          ],
+          "primary": true
+        },
+        {
+          "monitor": 2,
+          "monitor_rect": [
+            -2560,
+            -204,
+            0,
+            1396
+          ],
+          "work": [
+            -2560,
+            -204,
+            0,
+            1312
+          ],
+          "primary": false
+        }
+      ],
+      "before": {
+        "outer": [
+          352,
+          96,
+          1568,
+          935
+        ],
+        "tk_size": [
+          1200,
+          800
+        ],
+        "content": [
+          360,
+          127,
+          1560,
+          927
+        ],
+        "logical_outer": [
+          352,
+          96,
+          1568,
+          935
+        ],
+        "logical_content": [
+          360,
+          127,
+          1560,
+          927
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 1,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "after": {
+        "outer": [
+          -1201,
+          51,
+          15,
+          890
+        ],
+        "tk_size": [
+          1200,
+          800
+        ],
+        "content": [
+          -1193,
+          82,
+          7,
+          882
+        ],
+        "logical_outer": [
+          -1201,
+          51,
+          15,
+          890
+        ],
+        "logical_content": [
+          -1193,
+          82,
+          7,
+          882
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "settled": {
+        "outer": [
+          -1201,
+          51,
+          15,
+          890
+        ],
+        "tk_size": [
+          1200,
+          800
+        ],
+        "content": [
+          -1193,
+          82,
+          7,
+          882
+        ],
+        "logical_outer": [
+          -1201,
+          51,
+          15,
+          890
+        ],
+        "logical_content": [
+          -1193,
+          82,
+          7,
+          882
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "requested_position": [
+        -182,
+        242
+      ],
+      "previous_error": "Native position was not retained"
+    },
+    {
+      "layout": "right",
+      "scenario": "Plot",
+      "attempt": 1,
+      "target": 2,
+      "monitors": [
+        {
+          "monitor": 1,
+          "monitor_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "work": [
+            0,
+            0,
+            1920,
+            1032
+          ],
+          "primary": true
+        },
+        {
+          "monitor": 2,
+          "monitor_rect": [
+            1920,
+            -251,
+            4480,
+            1349
+          ],
+          "work": [
+            1920,
+            -251,
+            4480,
+            1265
+          ],
+          "primary": false
+        }
+      ],
+      "before": {
+        "outer": [
+          2135,
+          -219,
+          4263,
+          1232
+        ],
+        "tk_size": [
+          1200,
+          790
+        ],
+        "content": [
+          2149,
+          -165,
+          4249,
+          1218
+        ],
+        "logical_outer": [
+          2043,
+          -233,
+          3259,
+          596
+        ],
+        "logical_content": [
+          2051,
+          -202,
+          3251,
+          588
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "after": {
+        "outer": [
+          1175,
+          0,
+          2391,
+          829
+        ],
+        "tk_size": [
+          1200,
+          790
+        ],
+        "content": [
+          1183,
+          31,
+          2383,
+          821
+        ],
+        "logical_outer": [
+          1175,
+          0,
+          2391,
+          829
+        ],
+        "logical_content": [
+          1183,
+          31,
+          2383,
+          821
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 1,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "settled": {
+        "outer": [
+          1175,
+          0,
+          2391,
+          829
+        ],
+        "tk_size": [
+          1200,
+          790
+        ],
+        "content": [
+          1183,
+          31,
+          2383,
+          821
+        ],
+        "logical_outer": [
+          1175,
+          0,
+          2391,
+          829
+        ],
+        "logical_content": [
+          1183,
+          31,
+          2383,
+          821
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 1,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "requested_position": [
+        1175,
+        0
+      ],
+      "previous_error": "Parent physical size changed"
+    },
+    {
+      "layout": "right",
+      "scenario": "Plot",
+      "attempt": 2,
+      "target": 2,
+      "monitors": [
+        {
+          "monitor": 1,
+          "monitor_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "work": [
+            0,
+            0,
+            1920,
+            1032
+          ],
+          "primary": true
+        },
+        {
+          "monitor": 2,
+          "monitor_rect": [
+            1920,
+            -251,
+            4480,
+            1349
+          ],
+          "work": [
+            1920,
+            -251,
+            4480,
+            1265
+          ],
+          "primary": false
+        }
+      ],
+      "before": {
+        "outer": [
+          2135,
+          -219,
+          4263,
+          1232
+        ],
+        "tk_size": [
+          1200,
+          790
+        ],
+        "content": [
+          2149,
+          -165,
+          4249,
+          1218
+        ],
+        "logical_outer": [
+          2043,
+          -233,
+          3259,
+          596
+        ],
+        "logical_content": [
+          2051,
+          -202,
+          3251,
+          588
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "after": {
+        "outer": [
+          989,
+          -135,
+          3117,
+          1316
+        ],
+        "tk_size": [
+          1200,
+          790
+        ],
+        "content": [
+          1003,
+          -81,
+          3103,
+          1302
+        ],
+        "logical_outer": [
+          1388,
+          -185,
+          2604,
+          644
+        ],
+        "logical_content": [
+          1396,
+          -154,
+          2596,
+          636
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "settled": {
+        "outer": [
+          989,
+          -135,
+          3117,
+          1316
+        ],
+        "tk_size": [
+          1200,
+          790
+        ],
+        "content": [
+          1003,
+          -81,
+          3103,
+          1302
+        ],
+        "logical_outer": [
+          1388,
+          -185,
+          2604,
+          644
+        ],
+        "logical_content": [
+          1396,
+          -154,
+          2596,
+          636
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "requested_position": [
+        1388,
+        -185
+      ],
+      "previous_error": "Native position was not retained"
+    },
+    {
+      "layout": "right",
+      "scenario": "Plot",
+      "attempt": 3,
+      "target": 2,
+      "monitors": [
+        {
+          "monitor": 1,
+          "monitor_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "work": [
+            0,
+            0,
+            1920,
+            1032
+          ],
+          "primary": true
+        },
+        {
+          "monitor": 2,
+          "monitor_rect": [
+            1920,
+            -251,
+            4480,
+            1349
+          ],
+          "work": [
+            1920,
+            -251,
+            4480,
+            1265
+          ],
+          "primary": false
+        }
+      ],
+      "before": {
+        "outer": [
+          2135,
+          -219,
+          4263,
+          1232
+        ],
+        "tk_size": [
+          1200,
+          790
+        ],
+        "content": [
+          2149,
+          -165,
+          4249,
+          1218
+        ],
+        "logical_outer": [
+          2043,
+          -233,
+          3259,
+          596
+        ],
+        "logical_content": [
+          2051,
+          -202,
+          3251,
+          588
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "after": {
+        "outer": [
+          1069,
+          -370,
+          2285,
+          459
+        ],
+        "tk_size": [
+          1200,
+          790
+        ],
+        "content": [
+          1077,
+          -339,
+          2277,
+          451
+        ],
+        "logical_outer": [
+          1069,
+          -370,
+          2285,
+          459
+        ],
+        "logical_content": [
+          1077,
+          -339,
+          2277,
+          451
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 1,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "settled": {
+        "outer": [
+          1069,
+          -370,
+          2285,
+          459
+        ],
+        "tk_size": [
+          1200,
+          790
+        ],
+        "content": [
+          1077,
+          -339,
+          2277,
+          451
+        ],
+        "logical_outer": [
+          1069,
+          -370,
+          2285,
+          459
+        ],
+        "logical_content": [
+          1077,
+          -339,
+          2277,
+          451
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 1,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "requested_position": [
+        1069,
+        -370
+      ],
+      "previous_error": "Parent physical size changed"
+    },
+    {
+      "layout": "right",
+      "scenario": "Plot",
+      "attempt": 4,
+      "target": 2,
+      "monitors": [
+        {
+          "monitor": 1,
+          "monitor_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "work": [
+            0,
+            0,
+            1920,
+            1032
+          ],
+          "primary": true
+        },
+        {
+          "monitor": 2,
+          "monitor_rect": [
+            1920,
+            -251,
+            4480,
+            1349
+          ],
+          "work": [
+            1920,
+            -251,
+            4480,
+            1265
+          ],
+          "primary": false
+        }
+      ],
+      "before": {
+        "outer": [
+          2135,
+          -219,
+          4263,
+          1232
+        ],
+        "tk_size": [
+          1200,
+          790
+        ],
+        "content": [
+          2149,
+          -165,
+          4249,
+          1218
+        ],
+        "logical_outer": [
+          2043,
+          -233,
+          3259,
+          596
+        ],
+        "logical_content": [
+          2051,
+          -202,
+          3251,
+          588
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "after": {
+        "outer": [
+          1174,
+          -135,
+          3302,
+          1316
+        ],
+        "tk_size": [
+          1200,
+          790
+        ],
+        "content": [
+          1188,
+          -81,
+          3288,
+          1302
+        ],
+        "logical_outer": [
+          1494,
+          -185,
+          2710,
+          644
+        ],
+        "logical_content": [
+          1502,
+          -154,
+          2702,
+          636
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "settled": {
+        "outer": [
+          1174,
+          -135,
+          3302,
+          1316
+        ],
+        "tk_size": [
+          1200,
+          790
+        ],
+        "content": [
+          1188,
+          -81,
+          3288,
+          1302
+        ],
+        "logical_outer": [
+          1494,
+          -185,
+          2710,
+          644
+        ],
+        "logical_content": [
+          1502,
+          -154,
+          2702,
+          636
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "requested_position": [
+        1494,
+        -185
+      ],
+      "previous_error": "Native position was not retained"
+    },
+    {
+      "layout": "right",
+      "scenario": "Demo",
+      "attempt": 1,
+      "target": 2,
+      "monitors": [
+        {
+          "monitor": 1,
+          "monitor_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "work": [
+            0,
+            0,
+            1920,
+            1032
+          ],
+          "primary": true
+        },
+        {
+          "monitor": 2,
+          "monitor_rect": [
+            1920,
+            -251,
+            4480,
+            1349
+          ],
+          "work": [
+            1920,
+            -251,
+            4480,
+            1265
+          ],
+          "primary": false
+        }
+      ],
+      "before": {
+        "outer": [
+          2135,
+          -219,
+          4263,
+          1232
+        ],
+        "tk_size": [
+          1200,
+          790
+        ],
+        "content": [
+          2149,
+          -165,
+          4249,
+          1218
+        ],
+        "logical_outer": [
+          2043,
+          -233,
+          3259,
+          596
+        ],
+        "logical_content": [
+          2051,
+          -202,
+          3251,
+          588
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "after": {
+        "outer": [
+          1175,
+          0,
+          2391,
+          829
+        ],
+        "tk_size": [
+          1200,
+          790
+        ],
+        "content": [
+          1183,
+          31,
+          2383,
+          821
+        ],
+        "logical_outer": [
+          1175,
+          0,
+          2391,
+          829
+        ],
+        "logical_content": [
+          1183,
+          31,
+          2383,
+          821
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 1,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "settled": {
+        "outer": [
+          1175,
+          0,
+          2391,
+          829
+        ],
+        "tk_size": [
+          1200,
+          790
+        ],
+        "content": [
+          1183,
+          31,
+          2383,
+          821
+        ],
+        "logical_outer": [
+          1175,
+          0,
+          2391,
+          829
+        ],
+        "logical_content": [
+          1183,
+          31,
+          2383,
+          821
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 1,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "requested_position": [
+        1175,
+        0
+      ],
+      "previous_error": "Parent physical size changed"
+    },
+    {
+      "layout": "right",
+      "scenario": "Demo",
+      "attempt": 2,
+      "target": 2,
+      "monitors": [
+        {
+          "monitor": 1,
+          "monitor_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "work": [
+            0,
+            0,
+            1920,
+            1032
+          ],
+          "primary": true
+        },
+        {
+          "monitor": 2,
+          "monitor_rect": [
+            1920,
+            -251,
+            4480,
+            1349
+          ],
+          "work": [
+            1920,
+            -251,
+            4480,
+            1265
+          ],
+          "primary": false
+        }
+      ],
+      "before": {
+        "outer": [
+          2135,
+          -219,
+          4263,
+          1232
+        ],
+        "tk_size": [
+          1200,
+          790
+        ],
+        "content": [
+          2149,
+          -165,
+          4249,
+          1218
+        ],
+        "logical_outer": [
+          2043,
+          -233,
+          3259,
+          596
+        ],
+        "logical_content": [
+          2051,
+          -202,
+          3251,
+          588
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "after": {
+        "outer": [
+          989,
+          -135,
+          3117,
+          1316
+        ],
+        "tk_size": [
+          1200,
+          790
+        ],
+        "content": [
+          1003,
+          -81,
+          3103,
+          1302
+        ],
+        "logical_outer": [
+          1388,
+          -185,
+          2604,
+          644
+        ],
+        "logical_content": [
+          1396,
+          -154,
+          2596,
+          636
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "settled": {
+        "outer": [
+          989,
+          -135,
+          3117,
+          1316
+        ],
+        "tk_size": [
+          1200,
+          790
+        ],
+        "content": [
+          1003,
+          -81,
+          3103,
+          1302
+        ],
+        "logical_outer": [
+          1388,
+          -185,
+          2604,
+          644
+        ],
+        "logical_content": [
+          1396,
+          -154,
+          2596,
+          636
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "requested_position": [
+        1388,
+        -185
+      ],
+      "previous_error": "Native position was not retained"
+    },
+    {
+      "layout": "right",
+      "scenario": "Demo",
+      "attempt": 3,
+      "target": 2,
+      "monitors": [
+        {
+          "monitor": 1,
+          "monitor_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "work": [
+            0,
+            0,
+            1920,
+            1032
+          ],
+          "primary": true
+        },
+        {
+          "monitor": 2,
+          "monitor_rect": [
+            1920,
+            -251,
+            4480,
+            1349
+          ],
+          "work": [
+            1920,
+            -251,
+            4480,
+            1265
+          ],
+          "primary": false
+        }
+      ],
+      "before": {
+        "outer": [
+          2135,
+          -219,
+          4263,
+          1232
+        ],
+        "tk_size": [
+          1200,
+          790
+        ],
+        "content": [
+          2149,
+          -165,
+          4249,
+          1218
+        ],
+        "logical_outer": [
+          2043,
+          -233,
+          3259,
+          596
+        ],
+        "logical_content": [
+          2051,
+          -202,
+          3251,
+          588
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "after": {
+        "outer": [
+          1069,
+          -370,
+          2285,
+          459
+        ],
+        "tk_size": [
+          1200,
+          790
+        ],
+        "content": [
+          1077,
+          -339,
+          2277,
+          451
+        ],
+        "logical_outer": [
+          1069,
+          -370,
+          2285,
+          459
+        ],
+        "logical_content": [
+          1077,
+          -339,
+          2277,
+          451
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 1,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "settled": {
+        "outer": [
+          1069,
+          -370,
+          2285,
+          459
+        ],
+        "tk_size": [
+          1200,
+          790
+        ],
+        "content": [
+          1077,
+          -339,
+          2277,
+          451
+        ],
+        "logical_outer": [
+          1069,
+          -370,
+          2285,
+          459
+        ],
+        "logical_content": [
+          1077,
+          -339,
+          2277,
+          451
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 1,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "requested_position": [
+        1069,
+        -370
+      ],
+      "previous_error": "Parent physical size changed"
+    },
+    {
+      "layout": "right",
+      "scenario": "Demo",
+      "attempt": 4,
+      "target": 2,
+      "monitors": [
+        {
+          "monitor": 1,
+          "monitor_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "work": [
+            0,
+            0,
+            1920,
+            1032
+          ],
+          "primary": true
+        },
+        {
+          "monitor": 2,
+          "monitor_rect": [
+            1920,
+            -251,
+            4480,
+            1349
+          ],
+          "work": [
+            1920,
+            -251,
+            4480,
+            1265
+          ],
+          "primary": false
+        }
+      ],
+      "before": {
+        "outer": [
+          2135,
+          -219,
+          4263,
+          1232
+        ],
+        "tk_size": [
+          1200,
+          790
+        ],
+        "content": [
+          2149,
+          -165,
+          4249,
+          1218
+        ],
+        "logical_outer": [
+          2043,
+          -233,
+          3259,
+          596
+        ],
+        "logical_content": [
+          2051,
+          -202,
+          3251,
+          588
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "after": {
+        "outer": [
+          1174,
+          -135,
+          3302,
+          1316
+        ],
+        "tk_size": [
+          1200,
+          790
+        ],
+        "content": [
+          1188,
+          -81,
+          3288,
+          1302
+        ],
+        "logical_outer": [
+          1494,
+          -185,
+          2710,
+          644
+        ],
+        "logical_content": [
+          1502,
+          -154,
+          2702,
+          636
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "settled": {
+        "outer": [
+          1174,
+          -135,
+          3302,
+          1316
+        ],
+        "tk_size": [
+          1200,
+          790
+        ],
+        "content": [
+          1188,
+          -81,
+          3288,
+          1302
+        ],
+        "logical_outer": [
+          1494,
+          -185,
+          2710,
+          644
+        ],
+        "logical_content": [
+          1502,
+          -154,
+          2702,
+          636
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "requested_position": [
+        1494,
+        -185
+      ],
+      "previous_error": "Native position was not retained"
+    },
+    {
+      "layout": "right",
+      "scenario": "Main Export",
+      "attempt": 1,
+      "target": 2,
+      "monitors": [
+        {
+          "monitor": 1,
+          "monitor_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "work": [
+            0,
+            0,
+            1920,
+            1032
+          ],
+          "primary": true
+        },
+        {
+          "monitor": 2,
+          "monitor_rect": [
+            1920,
+            -251,
+            4480,
+            1349
+          ],
+          "work": [
+            1920,
+            -251,
+            4480,
+            1265
+          ],
+          "primary": false
+        }
+      ],
+      "before": {
+        "outer": [
+          2135,
+          -219,
+          4263,
+          1232
+        ],
+        "tk_size": [
+          1200,
+          790
+        ],
+        "content": [
+          2149,
+          -165,
+          4249,
+          1218
+        ],
+        "logical_outer": [
+          2043,
+          -233,
+          3259,
+          596
+        ],
+        "logical_content": [
+          2051,
+          -202,
+          3251,
+          588
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "after": {
+        "outer": [
+          1175,
+          0,
+          2391,
+          829
+        ],
+        "tk_size": [
+          1200,
+          790
+        ],
+        "content": [
+          1183,
+          31,
+          2383,
+          821
+        ],
+        "logical_outer": [
+          1175,
+          0,
+          2391,
+          829
+        ],
+        "logical_content": [
+          1183,
+          31,
+          2383,
+          821
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 1,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "settled": {
+        "outer": [
+          1175,
+          0,
+          2391,
+          829
+        ],
+        "tk_size": [
+          1200,
+          790
+        ],
+        "content": [
+          1183,
+          31,
+          2383,
+          821
+        ],
+        "logical_outer": [
+          1175,
+          0,
+          2391,
+          829
+        ],
+        "logical_content": [
+          1183,
+          31,
+          2383,
+          821
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 1,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "requested_position": [
+        1175,
+        0
+      ],
+      "previous_error": "Parent physical size changed"
+    },
+    {
+      "layout": "right",
+      "scenario": "Main Export",
+      "attempt": 2,
+      "target": 2,
+      "monitors": [
+        {
+          "monitor": 1,
+          "monitor_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "work": [
+            0,
+            0,
+            1920,
+            1032
+          ],
+          "primary": true
+        },
+        {
+          "monitor": 2,
+          "monitor_rect": [
+            1920,
+            -251,
+            4480,
+            1349
+          ],
+          "work": [
+            1920,
+            -251,
+            4480,
+            1265
+          ],
+          "primary": false
+        }
+      ],
+      "before": {
+        "outer": [
+          2135,
+          -219,
+          4263,
+          1232
+        ],
+        "tk_size": [
+          1200,
+          790
+        ],
+        "content": [
+          2149,
+          -165,
+          4249,
+          1218
+        ],
+        "logical_outer": [
+          2043,
+          -233,
+          3259,
+          596
+        ],
+        "logical_content": [
+          2051,
+          -202,
+          3251,
+          588
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "after": {
+        "outer": [
+          989,
+          -135,
+          3117,
+          1316
+        ],
+        "tk_size": [
+          1200,
+          790
+        ],
+        "content": [
+          1003,
+          -81,
+          3103,
+          1302
+        ],
+        "logical_outer": [
+          1388,
+          -185,
+          2604,
+          644
+        ],
+        "logical_content": [
+          1396,
+          -154,
+          2596,
+          636
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "settled": {
+        "outer": [
+          989,
+          -135,
+          3117,
+          1316
+        ],
+        "tk_size": [
+          1200,
+          790
+        ],
+        "content": [
+          1003,
+          -81,
+          3103,
+          1302
+        ],
+        "logical_outer": [
+          1388,
+          -185,
+          2604,
+          644
+        ],
+        "logical_content": [
+          1396,
+          -154,
+          2596,
+          636
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "requested_position": [
+        1388,
+        -185
+      ],
+      "previous_error": "Native position was not retained"
+    },
+    {
+      "layout": "right",
+      "scenario": "Main Export",
+      "attempt": 3,
+      "target": 2,
+      "monitors": [
+        {
+          "monitor": 1,
+          "monitor_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "work": [
+            0,
+            0,
+            1920,
+            1032
+          ],
+          "primary": true
+        },
+        {
+          "monitor": 2,
+          "monitor_rect": [
+            1920,
+            -251,
+            4480,
+            1349
+          ],
+          "work": [
+            1920,
+            -251,
+            4480,
+            1265
+          ],
+          "primary": false
+        }
+      ],
+      "before": {
+        "outer": [
+          2135,
+          -219,
+          4263,
+          1232
+        ],
+        "tk_size": [
+          1200,
+          790
+        ],
+        "content": [
+          2149,
+          -165,
+          4249,
+          1218
+        ],
+        "logical_outer": [
+          2043,
+          -233,
+          3259,
+          596
+        ],
+        "logical_content": [
+          2051,
+          -202,
+          3251,
+          588
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "after": {
+        "outer": [
+          1069,
+          -370,
+          2285,
+          459
+        ],
+        "tk_size": [
+          1200,
+          790
+        ],
+        "content": [
+          1077,
+          -339,
+          2277,
+          451
+        ],
+        "logical_outer": [
+          1069,
+          -370,
+          2285,
+          459
+        ],
+        "logical_content": [
+          1077,
+          -339,
+          2277,
+          451
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 1,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "settled": {
+        "outer": [
+          1069,
+          -370,
+          2285,
+          459
+        ],
+        "tk_size": [
+          1200,
+          790
+        ],
+        "content": [
+          1077,
+          -339,
+          2277,
+          451
+        ],
+        "logical_outer": [
+          1069,
+          -370,
+          2285,
+          459
+        ],
+        "logical_content": [
+          1077,
+          -339,
+          2277,
+          451
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 1,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "requested_position": [
+        1069,
+        -370
+      ],
+      "previous_error": "Parent physical size changed"
+    },
+    {
+      "layout": "right",
+      "scenario": "Main Export",
+      "attempt": 4,
+      "target": 2,
+      "monitors": [
+        {
+          "monitor": 1,
+          "monitor_rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "work": [
+            0,
+            0,
+            1920,
+            1032
+          ],
+          "primary": true
+        },
+        {
+          "monitor": 2,
+          "monitor_rect": [
+            1920,
+            -251,
+            4480,
+            1349
+          ],
+          "work": [
+            1920,
+            -251,
+            4480,
+            1265
+          ],
+          "primary": false
+        }
+      ],
+      "before": {
+        "outer": [
+          2135,
+          -219,
+          4263,
+          1232
+        ],
+        "tk_size": [
+          1200,
+          790
+        ],
+        "content": [
+          2149,
+          -165,
+          4249,
+          1218
+        ],
+        "logical_outer": [
+          2043,
+          -233,
+          3259,
+          596
+        ],
+        "logical_content": [
+          2051,
+          -202,
+          3251,
+          588
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "after": {
+        "outer": [
+          1174,
+          -135,
+          3302,
+          1316
+        ],
+        "tk_size": [
+          1200,
+          790
+        ],
+        "content": [
+          1188,
+          -81,
+          3288,
+          1302
+        ],
+        "logical_outer": [
+          1494,
+          -185,
+          2710,
+          644
+        ],
+        "logical_content": [
+          1502,
+          -154,
+          2702,
+          636
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "settled": {
+        "outer": [
+          1174,
+          -135,
+          3302,
+          1316
+        ],
+        "tk_size": [
+          1200,
+          790
+        ],
+        "content": [
+          1188,
+          -81,
+          3288,
+          1302
+        ],
+        "logical_outer": [
+          1494,
+          -185,
+          2710,
+          644
+        ],
+        "logical_content": [
+          1502,
+          -154,
+          2702,
+          636
+        ],
+        "thread_context": 24592,
+        "window_context": 24592,
+        "monitor": 2,
+        "hwnd": 1,
+        "child_hwnd": 2
+      },
+      "requested_position": [
+        1494,
+        -185
+      ],
+      "previous_error": "Native position was not retained"
+    }
+  ]
+}

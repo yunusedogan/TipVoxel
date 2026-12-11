@@ -14,8 +14,11 @@ venv/
 *.nc
 
 # Generated output and local settings
-TipVoxel_1_0_exports/
+TipVoxel_1_1_exports/
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+
+# Local Windows monitor acceptance reports
+TipVoxel_Windows_Geometry_*.json

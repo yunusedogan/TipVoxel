@@ -1,284 +1,199 @@
-# TipVoxel 1.0
+# TipVoxel 1.1 (v1.1.0)
 
-![TipVoxel logo](TipVoxel_1_0_brand_96.png)
+![TipVoxel logo](TipVoxel_1_1_brand_96.png)
 
-**Interactive visualization and numerical exploration of three-dimensional STM and FM-AFM data**
+**Visualization and simulation using experimental STM and FM-AFM data**
 
-TipVoxel is a Python application for exploring three-dimensional tunneling current and frequency shift (Δf) datasets obtained from scanning tunneling microscopy (STM) and frequency modulation atomic force microscopy (FM-AFM).
+TipVoxel is a Python application for exploring three-dimensional tunneling-current (I) and frequency-shift (Δf) maps. It combines interactive equilibrium-data visualization, numerical point queries and a stateful probe dynamics simulator. Input HDF5 files are opened read-only.
 
-It provides interactive cross-sectional visualization, numerical queries at arbitrary spatial coordinates, combined 3D surface representations, and adjustable Gaussian noise based on experimentally determined noise profiles.
+![CoPc on Au(111) example](TipVoxel_1_1_Example.png)
 
-TipVoxel can be used through a graphical interface, from the command line, or as a data-access component for microscopy simulations and digital twin development. Input datasets are accessed in read-only mode.
-
-![Example visualization of CoPc on Au(111)](TipVoxel_1_0_Example.png)
-
-*Example visualization of tunneling current (logarithmic scale), frequency shift, and their combined 3D representation for CoPc on Au(111) at relative Z = 0 Å, with simulated noise at the experimental standard deviation (1×; seed 2026).*
+*CoPc/Au(111), relative Z = 0 Å: logarithmic current, frequency shift and a combined 3D signal surface; simulated noise at 1× experimental standard deviation, seed 2026.*
 
 ## Features
 
-- Visualization of tunneling current and frequency shift in XY, XZ, and YZ planes.
-- Numerical queries at arbitrary XYZ coordinates using spatial interpolation.
-- Combined 3D surface visualization with interchangeable height and color channels.
-- Adjustable color palettes, color ranges, and linear or logarithmic current scaling.
-- Interactive point selection, zoom, and pan.
-- Adjustable and reproducible Gaussian noise based on experimental noise profiles.
-- Individual and multi-panel PNG export with embedded metadata.
-- Command-line access and integration with external Python programs.
-- Inspection of dataset dimensions, coordinate ranges, and HDF5 metadata.
+- **Image Viewer:** XY, XZ and YZ slices, individual signal maps and a combined 3D surface, linked navigation and PNG export.
+- **Point Query:** interpolated clean and optional noise-added I and Δf at specified coordinates.
+- **Probe Dynamics:** stateful measurement commands, variable dwell, Z settling, XYZ drift, cantilever response and phase-locked loop (PLL) readout; measurement history, plots, independent Z-step demo and export.
+- **CLI and Python API:** equilibrium-data access and programmatic dynamic measurements without the GUI.
 
-## Installation
+## Getting started
+
+Keep the application files together and place `CoPc_Current_FrequencyShift_clean.h5` beside `TipVoxel_1_1.py`. You can also select a compatible HDF5 file using **Open HDF5** after launching.
 
 ### Requirements
 
-- Python 3.9–3.13 (recommended)
-- Tkinter for the graphical interface
-- NumPy, SciPy, h5py, and Matplotlib
-- A compatible HDF5 dataset
+- Python 3.9–3.13 recommended.
+- NumPy, SciPy, h5py and Matplotlib (see `requirements.txt`).
+- Tkinter and a graphical display for the GUI.
 
-The required Python packages are listed in `requirements.txt`.
+Use the same Python environment to install dependencies and run TipVoxel.
+
+## Installation
 
 ### Windows
 
-Extract the `TipVoxel_1_0` folder, open PowerShell in that folder, and install the dependencies:
+Open PowerShell in the extracted application folder:
 
 ```powershell
 py -m pip install -r requirements.txt
+py -m pip check
+py TipVoxel_1_1.py
 ```
 
-Launch TipVoxel by double-clicking `Launch_TipVoxel_1_0.pyw` or by running:
-
-```powershell
-py TipVoxel_1_0.py
-```
-
-If multiple Python versions are installed, a specific interpreter can be selected:
-
-```powershell
-py -3.13 -m pip install -r requirements.txt
-py -3.13 TipVoxel_1_0.py
-```
+Alternatively double-click `Launch_TipVoxel_1_1.pyw`. If multiple Python versions are installed, use the same explicit interpreter for every command, for example `py -3.13 -m pip install -r requirements.txt` and `py -3.13 TipVoxel_1_1.py`. Standard python.org Windows installations normally include Tkinter; use `py -m tkinter` to check.
 
 ### macOS
 
-Use a Python environment with Tkinter support. One option is [Miniforge](https://github.com/conda-forge/miniforge) with Python 3.13.
+Miniforge provides a Python environment with Tkinter. If Miniforge is not installed, use the following commands to download the [official installer](https://github.com/conda-forge/miniforge) for your Mac architecture and install it in your home directory:
 
-With Miniforge installed in its default location, create and activate a dedicated environment:
+```bash
+curl -fsSLo "$HOME/Miniforge3.sh" "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-MacOSX-$(uname -m).sh"
+bash "$HOME/Miniforge3.sh" -b -p "$HOME/miniforge3"
+```
+
+If Miniforge is already installed, use your existing installation. Create the `tipvoxel` environment if it does not already exist, then activate it:
 
 ```bash
 ~/miniforge3/bin/conda create -n tipvoxel python=3.13 tk pip -y
 source ~/miniforge3/bin/activate tipvoxel
-cd /path/to/TipVoxel_1_0
-python -m pip install -r requirements.txt
-python TipVoxel_1_0.py
 ```
 
-To launch TipVoxel from Finder, make the included launcher executable:
+In Terminal, enter the actual application directory (replace the example path):
 
 ```bash
-chmod +x Launch_TipVoxel_1_0_Mac.command
+cd "/path/to/TipVoxel_1_1"
+python -m pip install -r requirements.txt
+python -m pip check
+python -m tkinter
 ```
 
-Then double-click `Launch_TipVoxel_1_0_Mac.command`. The launcher searches for a local virtual environment, a Conda environment named `tipvoxel`, or an available Python interpreter.
+Close the small Tk test window, then run:
+
+```bash
+python TipVoxel_1_1.py
+```
+
+For later sessions, activate the same environment before launching TipVoxel.
+
+**Optional Finder launcher:** `Launch_TipVoxel_1_1_Mac.command` searches for a local `.venv`, a named `tipvoxel` Conda environment in common locations, or `python3` on PATH. If needed, run `chmod +x Launch_TipVoxel_1_1_Mac.command` in the application folder. If macOS security settings prevent Finder from opening the launcher, use the Terminal commands above.
 
 ### Linux
 
-Install Python with Tkinter support, then run the following commands from the application directory:
+Install a Python 3.9–3.13 interpreter with Tkinter and an available graphical display. Use a dedicated environment if needed, especially on distributions that restrict system Python package installation:
 
 ```bash
-python3 -m pip install -r requirements.txt
-python3 TipVoxel_1_0.py
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pip check
+python TipVoxel_1_1.py
 ```
 
-## Experimental Dataset
+Headless Python API and CLI operations do not require a GUI display.
 
-The accompanying experimental dataset contains processed three-dimensional tunneling current and frequency shift data for cobalt phthalocyanine (CoPc) on Au(111).
+## Experimental dataset
 
-The dataset is distributed separately from the application:
+The reference dataset, `CoPc_Current_FrequencyShift_clean.h5`, contains processed equilibrium I and Δf maps of cobalt phthalocyanine (CoPc) on Au(111). It is not the raw acquisition stack, a force map, or a potential-energy map.
 
-`CoPc_Current_FrequencyShift_clean.h5`
-
-Obtain the dataset from the project team and place this file in the application folder for automatic loading. Other compatible datasets can be selected through **Open HDF5** or specified from the command line.
-
-| Parameter | Value |
+| Parameter | Reference dataset |
 |---|---|
-| Volume dimensions (Y × X × Z) | 200 × 200 × 3001 |
-| X and Y coordinate ranges | 0–19.9 Å |
-| Relative Z range | 0–30 Å |
-| Lateral grid spacing | 0.1 Å |
-| Z grid spacing | 0.01 Å |
-| Current unit | nA |
-| Frequency shift unit | Hz |
+| Array orientation / dimensions | [y, x, z] / 200 × 200 × 3001 |
+| X/Y | 0–19.9 Å, 0.1 Å spacing |
+| Relative Z | 0–30 Å, 0.01 Å spacing |
+| Signals | Current (nA), frequency shift (Hz); float32 volumes |
+| Probe metadata | f0 = 28,520 Hz; nominal amplitude = 40 pm |
+| File size | 286,240,479 bytes |
 
-These parameters describe the accompanying CoPc/Au(111) dataset rather than fixed requirements of the application.
+Reference SHA256:
+
+```text
+441277179fea0e882d7c50afa135e35f4babb768d755e1be87d7068359a32398
+```
+
+Check with `Get-FileHash .\CoPc_Current_FrequencyShift_clean.h5 -Algorithm SHA256` in PowerShell, `shasum -a 256 CoPc_Current_FrequencyShift_clean.h5` on macOS, or `sha256sum CoPc_Current_FrequencyShift_clean.h5` on Linux. Other compatible datasets can be selected with **Open HDF5** or `-f`. These dimensions are properties of this dataset, not hardcoded application requirements. See the [HDF5 format](#hdf5-data-format) below.
 
 ## Using TipVoxel
 
 ### Image Viewer
 
-Select an XY, XZ, or YZ plane, specify its fixed coordinate, and click **Update Images**. The **Current**, **Frequency Shift**, and **Combined** panels can be displayed individually or together.
+Select XY, XZ or YZ, enter the fixed coordinate and select **Update Images**. Show the Current, Frequency Shift and Combined panels individually or together. The initial XY plane is at the minimum Z coordinate.
 
-The 2D images support independent color palettes and color limits, point selection, rectangle zoom, manual view limits, and linked zoom and pan.
+Current and frequency shift have independent color palettes, automatic/percentile/manual color limits and optional locked ranges. Current can be displayed linearly in nA or as log₁₀(|I| / 1 nA); zero has no finite logarithmic value. The numerical data are unchanged. XY has equal spatial scaling; XZ/YZ use automatic aspect scaling. Use point selection, rectangle zoom, manual limits and linked zoom/pan to inspect features.
 
-Each signal supports automatic, percentile-based, and manual color ranges. Color limits can also be locked to facilitate comparison between different cross-sectional planes.
-
-The default color palettes are `magma` for Current and `viridis` for Frequency Shift. Current can be displayed linearly in nA or as log₁₀(|I| / 1 nA). These display settings do not modify the underlying numerical data. A current value of zero has no finite logarithmic representation.
-
-XY images retain equal spatial scaling. XZ and YZ images use automatic aspect scaling to improve the visibility of features along the Z direction.
-
-The initial XY image is displayed at the minimum Z coordinate of the input dataset.
-
-### Combined 3D Surface
-
-The Combined panel represents both signals on a single three-dimensional surface. One signal determines the surface height, while the other determines its color.
-
-Two representations are available:
-
-- Height: Current; Color: Frequency Shift
-- Height: Frequency Shift; Color: Current
-
-The viewing direction, elevation, and azimuth can be adjusted using camera presets or manually specified angles. The surface updates automatically when the relevant visualization settings are changed.
-
-The surface height represents a signal value, not physical topography. For interactive performance, surface rendering uses up to 100 samples along each image direction. Numerical queries retain access to the full dataset resolution.
+The Combined surface uses one signal for height and the other for color. Swap these channels, choose camera presets or set elevation and azimuth. The height is a signal value, not topography or potential energy. Rendering uses up to 100 samples along each image direction; numerical queries retain full resolution.
 
 ### Point Query
 
-Enter X, Y, and relative Z coordinates to obtain the corresponding tunneling current and frequency shift values.
+Enter X, Y and relative Z to obtain interpolated current and frequency shift. With noise enabled, clean and noise-added values are reported. Points can also be selected directly on the 2D images.
 
-Values between grid points are calculated through spatial interpolation. When Gaussian noise is enabled, both clean and noise-added values are reported.
+### Noise and equilibrium-image export
 
-Numerical values can also be inspected by selecting points directly on the 2D images.
+GUI noise defaults to on (1× experimental standard deviation, seed 2026); CLI noise defaults to off. Adjust the multiplier (0–3×) or select **New Realization**. The same seed, coordinate and signal channel reproduce the same realization. Noise is statistical, not a temporal instrument-noise model.
 
-### Gaussian Noise
+The Image Viewer exports at 300 DPI: **Export Visible PNGs**, **Export All 3 PNGs**, or **Export Visible as One PNG**. Choose **Full Image** or **Current Zoom**; the latter preserves the 2D viewport, while the combined surface retains its full spatial extent and camera. The default destination is `TipVoxel_1_1_exports` beside the input HDF5. Existing files are not overwritten. Filenames and embedded PNG metadata record the dataset, plane, coordinates, display/noise settings and camera parameters; retain these for reproducibility. Synthetic upper-Z extensions are identified as such.
 
-TipVoxel simulates measurement noise using experimentally determined, Z-dependent standard deviations for Current and Frequency Shift.
+### Probe Dynamics
 
-The noise multiplier ranges from 0 to 3×, where 1× corresponds to the experimental noise standard deviation. Each signal retains its own noise profile.
+Select **Probe Dynamics**, enter initial coordinates and instrument settings, then **Start Run**. Specify target coordinates and dwell in milliseconds and select **Move & Measure** or **Hold & Measure**. Results, History and Plots track the session. Instrument settings changes require a reset; the independent Z-step demo leaves the main session unchanged.
 
-The random seed controls the noise pattern. The same seed, spatial coordinates, and signal channel reproduce the same Gaussian noise realization. Changing the multiplier scales the noise amplitude without changing the underlying pattern.
+See [Probe Dynamics](docs/Probe_Dynamics.md) for the physical model, parameters, readout definitions, plot controls, export options and calibration guidance.
 
-Select **New Realization** to generate a different noise pattern.
+## Python API and examples
 
-Noise is enabled by default in the graphical interface, with a multiplier of 1× and a seed of 2026. Command-line operations use clean data unless `--noise` is specified.
-
-### PNG Export
-
-Figures can be exported at 300 DPI using three options:
-
-- **Export Visible PNGs:** Save each selected panel as a separate PNG.
-- **Export All 3 PNGs:** Save all three panels as separate PNGs.
-- **Export Visible as One PNG:** Save the selected panels together in a single figure.
-
-The export scope can be set to **Full Image** or **Current Zoom**. The latter preserves the visible regions of the 2D panels. The 3D surface retains its full spatial extent and selected camera orientation.
-
-Exported figures include the applied noise settings. Images generated beyond the upper Z limit of the dataset are identified as synthetic extensions.
-
-Example filenames:
-
-```text
-Current_XY_Z0_NoNoise.png
-FrequencyShift_XZ_Y10_N1.00_S2026.png
-3D_XY_Z0_N1.00_S2026_HCurrent_El35_Az-135.png
-Current_FrequencyShift_3D_XY_Z0_N1.00_S2026_HCurrent_El35_Az-135.png
-```
-
-The filename identifies the included panels, selected plane, fixed coordinate, noise multiplier (`N`), random seed (`S`), and, where applicable, the 3D height channel (`H`), elevation (`El`), and azimuth (`Az`).
-
-The default export directory is `TipVoxel_1_0_exports`, located alongside the input dataset. Existing files are not overwritten.
-
-Exported PNG files also contain embedded metadata recording the software version, creation time, source dataset, coordinates, applied noise settings, color scales, axis limits, and 3D rendering parameters.
-
-The metadata can be inspected using Python:
+The stateful simulator uses positions in Å and dwell times in seconds. A measurement returns the end-of-dwell current and PLL frequency-shift readout, not a time average or necessarily the equilibrium Δf.
 
 ```python
-import json
-from PIL import Image
+from TipVoxel_API import Simulator
 
-with Image.open("Current_XY_Z0_NoNoise.png") as image:
-    print(image.info["Software"])
-    print(json.dumps(json.loads(image.info["Description"]), indent=2))
+with Simulator() as microscope:
+    microscope.reset(10.0, 10.0, 1.0)
+    reading = microscope.measure(10.0, 10.0, 3.0, dwell_s=0.05)
+    print(reading.current_na, reading.frequency_shift_hz, reading.time_s)
+    microscope.hold(0.05)
+    microscope.export_history("run.csv")
 ```
 
-Retain the original dataset and exported figures for reproducibility, as external image editors may remove embedded metadata.
+From the application folder, run the included examples (use unused output filenames):
 
-## Command-Line Interface
-
-TipVoxel supports numerical queries and figure generation without launching the graphical interface.
-
-Run the following commands from the application directory:
-
-```powershell
-# Display available options
-py TipVoxel_1_0.py -h
-
-# Display the software version
-py TipVoxel_1_0.py --version
-
-# Display dataset information
-py TipVoxel_1_0.py -i
-
-# Display HDF5 metadata
-py TipVoxel_1_0.py -I
-
-# Export XY images at Z = 1 Å
-py TipVoxel_1_0.py -z 1
-
-# Export XZ images at Y = 10 Å
-py TipVoxel_1_0.py -y 10
-
-# Export YZ images at X = 10 Å
-py TipVoxel_1_0.py -x 10
-
-# Query Current and Frequency Shift at a specified point
-py TipVoxel_1_0.py -x 10 -y 10 -z 1
-
-# Export images with experimental noise
-py TipVoxel_1_0.py -z 1 --noise
-
-# Specify the noise multiplier and seed
-py TipVoxel_1_0.py -z 1 --noise --noise-multiplier 2 --seed 2026
-
-# Display Current on a logarithmic scale
-py TipVoxel_1_0.py -z 1 --current-scale logabs
-
-# Configure the combined 3D surface
-py TipVoxel_1_0.py -z 1 --surface-height FrequencyShift --surface-elevation 35 --surface-azimuth -135
+```bash
+python examples/01_basic_measurement.py --data CoPc_Current_FrequencyShift_clean.h5
+python examples/02_sequential_measurements.py --data CoPc_Current_FrequencyShift_clean.h5 --output sequence.csv
+python examples/03_raster_scan.py --data CoPc_Current_FrequencyShift_clean.h5 --output raster.csv
 ```
 
-On macOS and Linux, replace `py` with the Python interpreter used in your environment.
-
-Use `-f` to specify an alternative input dataset and `--output-dir` to specify an export directory. Run `-h` for the complete list of available options.
-
-## Python Integration
-
-The data reader can be imported directly into other Python programs, allowing TipVoxel to be used as a data-access component for numerical analysis and microscopy simulations.
-
-### Query a point
+See [Python API](docs/Python_API.md) for the complete method and result definitions. For direct clean equilibrium access use the separate reader:
 
 ```python
-from TipVoxel_1_0 import CleanDataReader
+from TipVoxel_1_1 import CleanDataReader
 
 with CleanDataReader("CoPc_Current_FrequencyShift_clean.h5") as data:
     values = data.point(x=10.0, y=10.0, z=1.0)
-
-    print("Current (nA):", values["Current"])
-    print("Frequency shift (Hz):", values["FrequencyShift"])
-```
-
-### Extract a cross-sectional plane
-
-```python
-from TipVoxel_1_0 import CleanDataReader
-
-with CleanDataReader("CoPc_Current_FrequencyShift_clean.h5") as data:
     plane = data.plane("xy", 1.0)
-
-    current = plane.current
-    frequency_shift = plane.df
+    current, frequency_shift = plane.current, plane.df
 ```
 
-These examples return clean interpolated signals without adding simulated noise.
+## Command-line interface
 
-## HDF5 Data Format
+Use the active Python interpreter (or `py` on Windows):
+
+```bash
+python TipVoxel_1_1.py -h
+python TipVoxel_1_1.py --version
+python TipVoxel_1_1.py -i
+python TipVoxel_1_1.py -I
+python TipVoxel_1_1.py -z 1
+python TipVoxel_1_1.py -y 10
+python TipVoxel_1_1.py -x 10
+python TipVoxel_1_1.py -x 10 -y 10 -z 1
+python TipVoxel_1_1.py -z 1 --noise --noise-multiplier 2 --seed 2026
+python TipVoxel_1_1.py -z 1 --current-scale logabs
+python TipVoxel_1_1.py -z 1 --surface-height FrequencyShift --surface-elevation 35 --surface-azimuth -135
+```
+
+`-i` displays dataset information; `-I` displays metadata. One coordinate selects a plane for export; three specify a point query. Use `-f` for another HDF5 and `--output-dir` for a destination. See `-h` for all options.
+
+## HDF5 data format
 
 TipVoxel operates on previously processed, continuous HDF5 datasets with the following structure:
 
@@ -300,75 +215,39 @@ Both signal volumes must contain floating-point data with the array orientation 
 
 The HDF5 file must include an `axis_order` attribute specifying `y,x,z` and a `data_description` or `description` attribute identifying the dataset as clean.
 
-The noise profiles are required only when Gaussian noise simulation is enabled. Input files are opened in read-only mode, and numerical data are retrieved as needed without loading the entire volume into memory.
+The noise profiles are required for Gaussian noise simulation. Each profile must have at least two strictly increasing, finite Z coordinates and a matching array of finite, nonnegative standard deviations. Probe Dynamics additionally requires the resonance frequency and nominal oscillation amplitude metadata described in the [Python API](docs/Python_API.md). Input files are opened in read-only mode, and numerical data are retrieved as needed without loading the entire volume into memory.
 
-## Scientific and Technical Notes
+## Scientific scope
 
-### Spatial Interpolation
+TipVoxel reads processed continuous data rather than reconstructing raw acquisitions. Off-grid point queries use trilinear interpolation; intermediate planes use linear interpolation. When noise is enabled, independent signal standard deviations σ(Z) are interpolated with PCHIP and held at the endpoints outside the calibration range. A coordinate- and seed-dependent standard Gaussian sample ξ is added after clean interpolation: S = S_clean + mσ(Z)ξ. This does not model temporal or spatial noise correlations.
 
-TipVoxel uses previously processed continuous datasets rather than reconstructing volumetric data from raw experimental measurements.
+Z is relative to the experimental reference, not absolute tip–sample separation. For XY images and point queries above the stored maximum Z (and below 1000 Å), TipVoxel retains the last clean XY plane and, if noise is enabled, its boundary standard deviation. This synthetic extension is not fitted extrapolation or additional experimental data. XZ/YZ stay within the stored Z range; lateral and below-minimum-Z extrapolation are unsupported.
 
-Off-grid point queries use trilinear interpolation, while cross-sectional planes between grid coordinates are obtained through linear interpolation between adjacent planes.
+Probe Dynamics uses only clean data inside the stored XYZ bounds; neither the equilibrium noise option nor the synthetic Z extension applies. The model uses illustrative instrument parameters unless calibrated separately and does not reconstruct force or potential energy. See [Probe Dynamics](docs/Probe_Dynamics.md) for the equations and full model assumptions.
 
-Experimentally determined noise standard deviations are interpolated using piecewise cubic Hermite interpolation (PCHIP), with the noise standard deviation held at the corresponding endpoint outside the calibration range.
+## Compatibility and troubleshooting
 
-### Gaussian Noise Model
+TipVoxel 1.1 has been tested with experimental CoPc/Au(111) data on Windows (Python 3.10) and Apple Silicon macOS (Python 3.13). Automated tests with synthetic data were also run on Linux/X11 using a virtual display. Not every Python, dependency or desktop configuration has been tested.
 
-Noise is added after clean signal interpolation. The simulated signal is calculated as:
+- If the application does not start, check that the required packages and Tkinter are installed in the active Python environment. Run `python -m pip check` and `python -m tkinter` (or use `py` on Windows).
+- If the dataset is not found, select it using **Open HDF5** or pass its path with `-f` on the command line.
+- If a launcher is blocked, start the application directly from PowerShell or Terminal.
+- On macOS, some navigation labels and coordinate-step buttons may appear cramped. If a plot window opens with black margins in full-screen mode, resize the window. A Matplotlib font-weight fallback warning does not by itself indicate a calculation error.
 
-`S_simulated = S_clean + m × σ(Z) × ξ`
+For numerical reproducibility and physical assumptions of the simulator, see [Probe Dynamics](docs/Probe_Dynamics.md).
 
-where:
+## Documentation
 
-- `S_clean` is the clean interpolated signal.
-- `m` is the user-defined noise multiplier.
-- `σ(Z)` is the experimentally determined noise standard deviation at the specified Z coordinate.
-- `ξ` is a reproducible standard Gaussian sample determined by the random seed, spatial coordinates, and signal channel.
-
-The model represents statistical measurement noise and does not explicitly reproduce temporal or spatial noise correlations.
-
-### Relative Z and Synthetic Extension
-
-The Z coordinate is relative to the reference established during experimental data processing and does not represent an absolute tip–sample separation.
-
-For XY images and point queries above the upper Z limit of the dataset, TipVoxel retains the final clean XY plane of each signal. When noise is enabled, its standard deviation is held at the value corresponding to the upper Z limit, while the noise realization remains coordinate-dependent.
-
-This is a synthetic extension based on the boundary condition of the processed dataset, not an extrapolation of fitted signal curves or an additional experimental measurement.
-
-XZ and YZ images remain within the available Z range. Coordinates outside the lateral boundaries or below the minimum Z coordinate are not supported. Extended Z inputs must remain below 1000 Å.
-
-### Model Scope
-
-TipVoxel provides experimentally derived signal retrieval, visualization, and statistical noise simulation.
-
-The application does not explicitly model microscope feedback, measurement bandwidth, piezo creep, drift, or other instrument dynamics. These effects can be incorporated through external simulation and control models using the numerical data provided by TipVoxel.
-
-## Troubleshooting
-
-- If the launcher does not open the application, run `TipVoxel_1_0.py` directly from a terminal.
-- Ensure that the required packages are installed in the same Python environment used to launch TipVoxel.
-- If the graphical interface cannot be initialized, verify that Tkinter and a graphical display are available.
-- If the dataset is not loaded automatically, select it manually through **Open HDF5**.
-- If dependency installation fails with a newer Python version, use one of the recommended Python versions.
-
-## Testing
-
-An automated test suite is included in `TipVoxel_1_0_tests.py`. It covers data access, interpolation, noise generation, visualization, and figure export using synthetic HDF5 datasets.
-
-Run the test suite with:
-
-```powershell
-py TipVoxel_1_0_tests.py
-```
-
-Additional graphical interface tests are available through the test script's command-line options and require a graphical display.
+- [Probe Dynamics](docs/Probe_Dynamics.md) — physical model, instrument parameters, GUI and calibration.
+- [Python API](docs/Python_API.md) — programmatic measurements and data export.
+- [Changelog](CHANGELOG.md) — version history.
 
 ## Credits and Acknowledgments
 
-TipVoxel was developed by Yunus E. Dogan at Yale University under the supervision of Eric I. Altman and Udo D. Schwarz.
-
-The accompanying CoPc/Au(111) experimental data were acquired by Percy Zahl at the Center for Functional Nanomaterials, Brookhaven National Laboratory, and processed by Yunus E. Dogan at Yale University.
+TipVoxel was developed by Yunus E. Dogan at Yale University under the supervision of Eric I. Altman and Udo D. Schwarz. The accompanying CoPc/Au(111) experimental data were acquired by Percy Zahl at the Center for Functional Nanomaterials, Brookhaven National Laboratory, and processed by Yunus E. Dogan at Yale University.
 
 Eric I. Altman provided the initial Python prototype and valuable suggestions during the development of TipVoxel. Bugrahan Guner and Xinzhe Wang are acknowledged for their contributions to the research project and helpful scientific discussions.
+
+The probe dynamics model was developed by Surya Prakash Reddy Mandalreddy (Prof. Sergei V. Kalinin's research group, University of Tennessee, Knoxville) and integrated into TipVoxel 1.1 by Yunus E. Dogan.
 
 **Contact:** yunus.dogan@yale.edu

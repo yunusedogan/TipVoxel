@@ -1,0 +1,305 @@
+{
+  "source": "TipVoxel_Windows_Geometry_20261208_144307_231247.json",
+  "monitors": [
+    {
+      "monitor": 1,
+      "monitor_rect": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "work": [
+        0,
+        0,
+        1920,
+        1032
+      ],
+      "primary": true
+    },
+    {
+      "monitor": 2,
+      "monitor_rect": [
+        -2560,
+        -204,
+        0,
+        1396
+      ],
+      "work": [
+        -2560,
+        -204,
+        0,
+        1312
+      ],
+      "primary": false
+    }
+  ],
+  "cases": [
+    {
+      "case": "Monitor 1 / spanning parent",
+      "parent": {
+        "monitor": 1,
+        "monitor_rect": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "work": [
+          0,
+          0,
+          1920,
+          1032
+        ],
+        "primary": true,
+        "hwnd": 10,
+        "child_hwnd": 11,
+        "outer": [
+          -500,
+          141,
+          3145,
+          1798
+        ],
+        "content": [
+          -486,
+          195,
+          3131,
+          1784
+        ],
+        "native_local_client": [
+          0,
+          0,
+          3617,
+          1589
+        ],
+        "tk_size": [
+          2067,
+          908
+        ],
+        "logical_content": [
+          -1375,
+          24,
+          692,
+          932
+        ],
+        "logical_outer": [
+          -1383,
+          -7,
+          700,
+          940
+        ],
+        "logical_matches_context": true,
+        "window_awareness": 0,
+        "window_dpi": 96,
+        "thread_awareness": 0,
+        "thread_context": 42,
+        "window_context": 42
+      },
+      "state": {
+        "monitor": 1,
+        "monitor_rect": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "work": [
+          0,
+          0,
+          1920,
+          1032
+        ],
+        "primary": true,
+        "hwnd": 12,
+        "child_hwnd": 13,
+        "outer": [
+          692,
+          131,
+          1908,
+          1020
+        ],
+        "content": [
+          700,
+          162,
+          1900,
+          1012
+        ],
+        "native_local_client": [
+          0,
+          0,
+          1200,
+          850
+        ],
+        "tk_size": [
+          1200,
+          850
+        ],
+        "logical_content": [
+          700,
+          162,
+          1900,
+          1012
+        ],
+        "logical_outer": [
+          692,
+          131,
+          1908,
+          1020
+        ],
+        "logical_matches_context": true,
+        "window_awareness": 0,
+        "window_dpi": 96,
+        "thread_awareness": 0,
+        "thread_context": 42,
+        "window_context": 42
+      },
+      "requested": [
+        692,
+        131,
+        1216,
+        889
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "frame": [
+        16,
+        39
+      ]
+    },
+    {
+      "case": "Monitor 2 / spanning parent",
+      "parent": {
+        "monitor": 1,
+        "monitor_rect": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "work": [
+          0,
+          0,
+          1920,
+          1032
+        ],
+        "primary": true,
+        "hwnd": 10,
+        "child_hwnd": 11,
+        "outer": [
+          -700,
+          141,
+          2795,
+          1798
+        ],
+        "content": [
+          -686,
+          195,
+          2781,
+          1784
+        ],
+        "native_local_client": [
+          0,
+          0,
+          3466,
+          1589
+        ],
+        "tk_size": [
+          1981,
+          908
+        ],
+        "logical_content": [
+          -1489,
+          24,
+          492,
+          932
+        ],
+        "logical_outer": [
+          -1497,
+          -7,
+          500,
+          940
+        ],
+        "logical_matches_context": true,
+        "window_awareness": 0,
+        "window_dpi": 96,
+        "thread_awareness": 0,
+        "thread_context": 42,
+        "window_context": 42
+      },
+      "state": {
+        "monitor": 1,
+        "monitor_rect": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "work": [
+          0,
+          0,
+          1920,
+          1032
+        ],
+        "primary": true,
+        "hwnd": 12,
+        "child_hwnd": 13,
+        "outer": [
+          439,
+          131,
+          1655,
+          1020
+        ],
+        "content": [
+          447,
+          162,
+          1647,
+          1012
+        ],
+        "native_local_client": [
+          0,
+          0,
+          1200,
+          850
+        ],
+        "tk_size": [
+          1200,
+          850
+        ],
+        "logical_content": [
+          447,
+          162,
+          1647,
+          1012
+        ],
+        "logical_outer": [
+          439,
+          131,
+          1655,
+          1020
+        ],
+        "logical_matches_context": true,
+        "window_awareness": 0,
+        "window_dpi": 96,
+        "thread_awareness": 0,
+        "thread_context": 42,
+        "window_context": 42
+      },
+      "requested": [
+        439,
+        131,
+        1216,
+        889
+      ],
+      "scale": [
+        1.0,
+        1.0
+      ],
+      "frame": [
+        16,
+        39
+      ]
+    }
+  ]
+}

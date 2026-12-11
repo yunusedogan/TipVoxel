@@ -1,5 +1,5 @@
 #!/bin/zsh
-# TipVoxel 1.0 macOS launcher. Place beside TipVoxel_1_0.py.
+# TipVoxel 1.1 macOS launcher. Place beside TipVoxel_1_1.py.
 # Uses a local venv, a named Conda environment, or a Python on PATH.
 # It does not modify the installation or the scientific HDF5 data.
 cd -- "$(dirname -- "$0")" || exit 1
@@ -27,7 +27,7 @@ if [[ -z "$PYTHON" ]]; then
     fi
 fi
 
-"$PYTHON" TipVoxel_1_0.py
+"$PYTHON" TipVoxel_1_1.py
 status=$?
 if (( status != 0 )); then
     print -r -- "TipVoxel did not start (exit status $status)."
