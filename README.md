@@ -19,7 +19,12 @@ TipVoxel is a Python application for exploring three-dimensional tunneling-curre
 
 ## Getting started
 
-Keep the application files together and place `CoPc_Current_FrequencyShift_clean.h5` beside `TipVoxel_1_1.py`. You can also select a compatible HDF5 file using **Open HDF5** after launching.
+1. Download the application from [GitHub Releases](https://github.com/yunusedogan/TipVoxel/releases) and extract the ZIP archive.
+2. Download `CoPc_Current_FrequencyShift_clean.h5` from [Zenodo](https://doi.org/10.5281/zenodo.25105350).
+3. Keep the application files together and place the HDF5 file beside `TipVoxel_1_1.py`.
+4. Follow the installation instructions below for your operating system.
+
+You can also select a compatible HDF5 file using **Open HDF5** after launching.
 
 ### Requirements
 
@@ -93,6 +98,16 @@ python TipVoxel_1_1.py
 Headless Python API and CLI operations do not require a GUI display.
 
 ## Experimental dataset
+
+**Download:** [Zenodo - Dataset v1.0.0](https://doi.org/10.5281/zenodo.25105350)
+
+**DOI:** `10.5281/zenodo.25105350`
+
+**Dataset citation:**
+
+Dogan, Y. E., Zahl, P., Altman, E. I., & Schwarz, U. D. (2026). *Three-Dimensional Scanning Tunneling Current and Frequency-Shift Dataset of CoPc on Au(111)* (Version 1.0.0) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25105350
+
+Please cite the dataset when using it in publications or other research outputs.
 
 The reference dataset, `CoPc_Current_FrequencyShift_clean.h5`, contains processed equilibrium I and Δf maps of cobalt phthalocyanine (CoPc) on Au(111). It is not the raw acquisition stack, a force map, or a potential-energy map.
 
@@ -241,6 +256,14 @@ For numerical reproducibility and physical assumptions of the simulator, see [Pr
 - [Probe Dynamics](docs/Probe_Dynamics.md) — physical model, instrument parameters, GUI and calibration.
 - [Python API](docs/Python_API.md) — programmatic measurements and data export.
 - [Changelog](CHANGELOG.md) — version history.
+
+## License
+
+The TipVoxel software is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE).
+
+The experimental dataset is distributed separately under the [Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/).
+
+For commercial use beyond the permissions granted by these licenses, please contact the respective rights holders.
 
 ## Credits and Acknowledgments
 
